@@ -1,115 +1,395 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Earn Online with Gain Wave App | Earn Through Referrals</title>
-    <meta name="description" content="Gain Wave App helps you earn online through a powerful 5-level referral system.">
+
+    <title>Gain Wave App | Earn Through Referrals</title>
+
+    <meta name="description" content="Discover Gain Wave App, a digital referral platform with a five-level referral structure. Create an account, explore the platform and learn how it works.">
+    <meta name="keywords" content="Gain Wave App, Earn Through Referrals, online referral platform, referral system, USDT, make money online">
+    <meta name="author" content="Gain Wave">
     <meta name="robots" content="index, follow">
-    <meta name="google-adsense-account" content="ca-pub-8388202384591110">
-    
-    <!-- Google Ads -->
-    
-    <!-- External CSS -->
-    
-    <style>
-        /* Page-specific hero background */
-        .hero {
-            background: linear-gradient(rgba(0, 128, 128, 0.85), rgba(0, 128, 128, 0.85)), url('https://images.unsplash.com/photo-1535016120720-40c646be5580') center/cover no-repeat;
+    <meta name="google-site-verification" content="uP0OG2F8DgKw16-Bw2hdFiG_H06ZFGoR0_B4iEGtric">
+
+    <link rel="canonical" href="https://gainwaveapp.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gain Wave App | Earn Through Referrals">
+    <meta property="og:description" content="Connect, share opportunities and explore the Gain Wave App five-level referral platform.">
+    <meta property="og:url" content="https://gainwaveapp.com/">
+    <meta property="og:site_name" content="Gain Wave App">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Gain Wave App">
+    <meta name="twitter:description" content="Earn Through Referrals. Discover Gain Wave App.">
+
+    <meta name="theme-color" content="#008080">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Gain Wave App",
+        "url": "https://gainwaveapp.com/",
+        "description": "A digital platform built around referral-based participation.",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Gain Wave"
         }
-        
-        /* Referral System Section Styles for index.html */
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #008080;
+            --primary-dark: #006666;
+            --gold: #FFD700;
+            --light: #EBFEFE;
+            --white: #FFFFFF;
+            --dark: #172727;
+            --gray: #647575;
+            --border: #DDEAEA;
+            --shadow: 0 12px 35px rgba(0, 80, 80, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1160px, 92%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            background: var(--primary);
+            color: var(--gold);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: 900;
+            border: 2px solid var(--gold);
+        }
+
+        .brand-name {
+            color: var(--primary);
+            font-size: 21px;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .brand-name span {
+            display: block;
+            color: var(--gray);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 21px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 800;
+            border: 2px solid transparent;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-gold:hover {
+            background: #f0ca00;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            color: var(--white);
+            background: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--light);
+            color: var(--primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 90px 0;
+            background:
+                linear-gradient(120deg, rgba(0, 75, 75, 0.96), rgba(0, 128, 128, 0.84)),
+                url("https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=1800&q=85");
+            background-position: center;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--gold);
+            border: 1px solid rgba(255, 215, 0, 0.65);
+            background: rgba(255, 215, 0, 0.12);
+            border-radius: 30px;
+            padding: 7px 17px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.1;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 690px;
+            margin: 0 auto 30px;
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 45px;
+        }
+
+        .small-title {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 39px);
+            line-height: 1.2;
+            margin: 10px 0 15px;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        .light-section {
+            background: var(--light);
+        }
+
+        /* FEATURES */
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 13px;
+            padding: 30px;
+            transition: 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            background: var(--light);
+            font-size: 27px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* REFERRAL SECTION */
+
         .referral {
-            background: linear-gradient(to right, #1e3c72, #2a5298);
-            color: white;
+            background: linear-gradient(120deg, #005858, #008080);
+            color: var(--white);
             position: relative;
             overflow: hidden;
         }
-        
-        .referral::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
-            animation: pulse 4s ease-in-out infinite;
+
+        .referral .section-heading .small-title {
+            color: var(--gold);
         }
-        
-        .referral-table {
-            overflow-x: auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-            margin: 40px auto;
-            max-width: 800px;
-            animation: slideInRight 0.8s ease;
+
+        .referral .section-heading h2 {
+            color: var(--white);
         }
-        
-        .referral-table table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 500px;
+
+        .referral .section-heading p {
+            color: rgba(255, 255, 255, 0.85);
         }
-        
-        .referral-table th {
-            background: linear-gradient(to right, #008080, #20b2aa);
-            color: white;
-            font-weight: 700;
-            font-size: 1.1rem;
-            padding: 20px;
-            text-align: center;
-            border-bottom: 3px solid #FFD700;
-        }
-        
-        .referral-table td {
-            padding: 18px;
-            text-align: center;
-            border-bottom: 1px solid #eee;
-            color: #333;
-            font-weight: 500;
-            font-size: 1rem;
-        }
-        
-        .referral-table tr {
-            transition: all 0.3s ease;
-        }
-        
-        .referral-table tr:hover {
-            background: linear-gradient(to right, rgba(0, 128, 128, 0.05), rgba(32, 178, 170, 0.05));
-            transform: scale(1.01);
-        }
-        
-        .referral-table td:last-child {
-            color: #008080;
-            font-weight: 700;
-            font-size: 1.1rem;
-            background: rgba(0, 128, 128, 0.05);
-        }
-        
-        .referral-table td:nth-child(2) {
-            color: #2a5298;
-            font-weight: 600;
-        }
-        
-        .referral-table td:nth-child(1) {
-            font-weight: 700;
-            color: #1e3c72;
-            background: rgba(255, 215, 0, 0.05);
-        }
-        
-        /* Referral circles for index.html */
+
         .referral-flow {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 20px;
-            margin: 50px 0;
-            padding: 20px;
+            gap: 18px;
+            margin: 35px 0;
         }
-        
+
         .level-circle {
             width: 100px;
             height: 100px;
@@ -118,587 +398,1142 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(145deg, #FFD700, #ffae00);
-            color: #000;
-            font-weight: 800;
-            font-size: 1.3rem;
-            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            animation: fadeIn 0.6s ease;
-            border: 3px solid white;
+            background: linear-gradient(145deg, var(--gold), #ffae00);
+            color: var(--dark);
+            font-weight: 900;
+            font-size: 23px;
+            border: 3px solid var(--white);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: 0.25s;
         }
-        
-        .level-circle::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transform: rotate(45deg);
-            animation: shine 3s infinite linear;
-        }
-        
+
         .level-circle:hover {
-            transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+            transform: scale(1.08);
         }
-        
+
         .level-circle span {
-            font-size: 0.9rem;
-            opacity: 0.9;
-            font-weight: 600;
-            margin-top: 5px;
+            font-size: 13px;
+            margin-top: 3px;
         }
-        
-        /* Section title for referral section in index.html */
-        .referral .section-title h2 {
-            color: white;
-            background: linear-gradient(to right, #FFD700, #ffae00);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            display: inline-block;
-            margin-bottom: 15px;
+
+        .referral-table {
+            max-width: 850px;
+            margin: 40px auto;
+            overflow-x: auto;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
         }
-        
-        .referral .section-title p {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto;
+
+        .referral-table table {
+            width: 100%;
+            min-width: 480px;
+            border-collapse: collapse;
         }
-        
-        /* Features Section Enhancement */
-        .features {
-            background: #EBFEFE;
+
+        .referral-table th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 17px;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
         }
-        
-        .feature-card {
-            background: white;
-            padding: 35px;
+
+        .referral-table td {
+            color: #333;
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .referral-table td:first-child {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .referral-table td:last-child {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .referral-table tr:hover {
+            background: var(--light);
+        }
+
+        .referral-summary {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            background: rgba(255, 255, 255, 0.09);
+            border-radius: 12px;
+        }
+
+        .referral-summary h3 {
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .referral-summary strong {
+            display: block;
+            font-size: 38px;
+            color: var(--gold);
+        }
+
+        .referral-summary p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .referral-disclaimer {
+            max-width: 850px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ACTIVATION */
+
+        .activation-box {
+            max-width: 900px;
+            margin: 40px auto 0;
+            padding: 28px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.45);
             border-radius: 12px;
             text-align: center;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            border-top: 5px solid #008080;
         }
-        
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-        
-        .feature-icon {
-            font-size: 48px;
-            color: #008080;
+
+        .activation-box h3 {
+            color: var(--gold);
             margin-bottom: 20px;
-            background: linear-gradient(145deg, rgba(0, 128, 128, 0.1), rgba(255, 215, 0, 0.1));
-            width: 80px;
-            height: 80px;
-            line-height: 80px;
-            border-radius: 50%;
-            display: inline-block;
-            animation: float 3s ease-in-out infinite;
         }
-        
-        /* Video Section */
+
+        .activation-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .activation-step {
+            background: var(--white);
+            color: var(--dark);
+            padding: 18px 12px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .activation-step span {
+            display: block;
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        /* VIDEO */
+
         .video-section {
-            background: #d6f5f5;
+            background: #D6F5F5;
         }
-        
+
         .video-wrapper {
-            position: relative;
             max-width: 900px;
             margin: auto;
-            border-radius: 16px;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            animation: fadeIn 1s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
         }
-        
-        .mute-btn {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            background: rgba(0, 0, 0, 0.7);
-            color: white;
-            border: none;
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .video-description {
+            max-width: 900px;
+            margin: 35px auto 0;
+            padding: 30px;
+            text-align: center;
+            background: var(--white);
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+        }
+
+        .video-description h3 {
+            color: var(--primary);
+            margin-bottom: 22px;
+            font-size: 22px;
+        }
+
+        .video-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .video-step .number {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 12px;
+            background: var(--primary);
+            color: var(--white);
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            z-index: 10;
+            font-size: 19px;
+            font-weight: 900;
         }
-        
-        .mute-btn:hover {
-            background: rgba(0, 0, 0, 0.9);
-            transform: scale(1.1);
+
+        .video-step h4 {
+            margin-bottom: 7px;
         }
-        
-        /* Animations */
-        @keyframes pulse {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
+
+        .video-step p {
+            color: var(--gray);
+            font-size: 13px;
         }
-        
-        @keyframes shine {
-            0% { transform: translateX(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) rotate(45deg); }
+
+        /* HOW IT WORKS */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
         }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .step-card {
+            background: var(--white);
+            padding: 27px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
         }
-        
-        @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            font-weight: 900;
+            margin-bottom: 15px;
         }
-        
-        /* Mobile Responsive for index.html referral section */
-        @media (max-width: 768px) {
+
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* DOWNLOAD */
+
+        .download-section {
+            background: var(--light);
+        }
+
+        .download-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .download-card h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .download-card p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .download-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            background: var(--primary);
+            color: var(--gold);
+            font-size: 36px;
+            font-weight: 900;
+        }
+
+        /* NOTICE */
+
+        .notice {
+            max-width: 900px;
+            margin: 30px auto 0;
+            padding: 22px;
+            background: #FFFBE6;
+            border: 1px solid #F0DB72;
+            border-left: 5px solid var(--gold);
+            border-radius: 9px;
+        }
+
+        .notice h3 {
+            color: #655400;
+            margin-bottom: 8px;
+        }
+
+        .notice p {
+            color: #5D552D;
+            font-size: 14px;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 680px;
+            margin: 0 auto 25px;
+            color: rgba(255, 255, 255, 0.87);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102929;
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            color: var(--gold);
+            font-size: 23px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .footer-column h3 {
+            color: var(--gold);
+            font-size: 15px;
+            margin-bottom: 17px;
+        }
+
+        .footer-column p {
+            color: #B9D0D0;
+            font-size: 14px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #B9D0D0;
+            font-size: 13px;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.13);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: #A9C2C2;
+            font-size: 12px;
+        }
+
+        .footer-bottom a {
+            color: var(--gold);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 1050px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                min-height: 70px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                padding: 15px 5%;
+                background: var(--white);
+                box-shadow: 0 12px 18px rgba(0, 0, 0, 0.09);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 13px 5px;
+                border-bottom: 1px solid var(--border);
+                font-size: 14px;
+            }
+
+            .features-grid,
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                min-height: 500px;
+                padding: 70px 0;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+                max-width: 280px;
+                margin: auto;
+            }
+
+            .features-grid,
+            .steps-grid,
+            .video-steps,
+            .activation-steps {
+                grid-template-columns: 1fr;
+            }
+
             .level-circle {
-                width: 80px;
-                height: 80px;
-                font-size: 1.1rem;
+                width: 76px;
+                height: 76px;
+                font-size: 19px;
             }
-            
+
             .level-circle span {
-                font-size: 0.8rem;
+                font-size: 11px;
             }
-            
-            .referral-table {
-                margin: 20px 0;
-            }
-            
-            .referral-table th,
-            .referral-table td {
-                padding: 15px 10px;
-                font-size: 0.9rem;
-            }
-            
-            .referral-table td:last-child {
-                font-size: 1rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .level-circle {
-                width: 70px;
-                height: 70px;
-                font-size: 1rem;
-            }
-            
-            .level-circle span {
-                font-size: 0.7rem;
-            }
-            
+
             .referral-flow {
-                gap: 15px;
-                margin: 30px 0;
+                gap: 10px;
             }
-            
-            .referral-table {
-                margin: 10px 0;
+
+            .download-card {
+                padding: 28px 20px;
             }
-            
-            .referral-table th,
-            .referral-table td {
-                padding: 12px 8px;
-                font-size: 0.85rem;
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .nav-actions .login-btn {
+                display: none;
+            }
+
+            .nav-actions .btn-primary {
+                padding: 10px 13px;
+                font-size: 12px;
             }
         }
-    
-:root{--gw-teal:#008080;--gw-teal-light:#20b2aa;--gw-gold:#FFD700;--gw-light:#EBFEFE;--gw-ink:#24343b;--gw-muted:#64727a;--gw-navy:#1e3c72;--gw-white:#fff;--gw-shadow:0 10px 28px rgba(0,0,0,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:#fff;color:var(--gw-ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}img{max-width:100%;height:auto}a{color:var(--gw-teal)}button,input,textarea,select{font:inherit}.container{width:min(1120px,calc(100% - 36px));margin-inline:auto}
-header{position:sticky;top:0;z-index:1000;background:#fff;box-shadow:0 3px 16px rgba(0,0,0,.09)}.header-content{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}.logo{font-size:1.45rem;font-weight:900;letter-spacing:-.5px;color:var(--gw-teal);text-decoration:none;white-space:nowrap}.logo span{color:#d1a900}.menu-toggle{display:none;border:0;border-radius:8px;background:var(--gw-teal);color:#fff;font-size:1.5rem;line-height:1;padding:10px 13px;cursor:pointer}nav ul{display:flex;align-items:center;gap:5px;list-style:none;padding:0;margin:0}nav li{margin:0}nav a{display:block;padding:10px 12px;border-radius:7px;text-decoration:none;color:#263746;font-size:.94rem;font-weight:700;transition:background .2s,color .2s}nav a:hover,nav a[aria-current=page]{background:var(--gw-teal);color:#fff}nav a.nav-cta{background:var(--gw-gold);color:#202020}
-.hero{padding:86px 0;background:linear-gradient(135deg,#006c6c,#008080 55%,#1e3c72);color:#fff;text-align:center}.hero-content{max-width:850px}.hero h1{margin:0 0 14px;font-size:clamp(2rem,5vw,3.25rem);line-height:1.15;color:#fff}.hero p{max-width:760px;margin:0 auto;font-size:1.12rem;color:#f2ffff}.section-title{text-align:center;margin:0 auto 32px}.section-title h2{color:var(--gw-teal);font-size:clamp(1.55rem,3vw,2.2rem);margin:0 0 10px}.section-title p{color:var(--gw-muted)}section:not(.hero){padding:56px 0}.about-grid,.values-grid,.features-grid,.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}.about-card,.value-box,.feature-card,.contact-info,.contact-form{background:#fff;border:1px solid #e5eeee;border-radius:14px;padding:26px;box-shadow:var(--gw-shadow)}.about-card h3,.value-box h3,.feature-card h3,.contact-info h3,.contact-form h3{color:var(--gw-teal);margin-top:0}.about-card p,.value-box p,.feature-card p{color:var(--gw-muted)}.values{background:var(--gw-light)}.value-box{text-align:center}.value-box i,.about-card i,.feature-icon{color:var(--gw-teal);font-size:2rem}.cta{text-align:center;background:linear-gradient(135deg,#008080,#1e3c72);color:#fff;padding:48px 20px!important}.cta h2{color:#fff;margin-top:0}.cta p{max-width:760px;margin:0 auto 22px}.cta a,.back-btn,.cta-button{display:inline-block;background:var(--gw-gold);color:#202020;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:30px;border:0;cursor:pointer}.cta a:hover,.back-btn:hover,.cta-button:hover{filter:brightness(.96);transform:translateY(-1px)}
-footer{background:#123b3b;color:#fff;padding:42px 0 0}footer .footer-content,.footer-content{width:min(1120px,calc(100% - 36px));margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;padding-bottom:30px}footer h3{color:var(--gw-gold);margin:0 0 12px}footer p{color:#e1eeee;margin:7px 0}footer ul{list-style:none;padding:0;margin:0}footer li{margin:8px 0}footer a{color:#fff;text-decoration:none;opacity:.9}footer a:hover{color:var(--gw-gold);opacity:1}.social-links{display:flex;gap:14px;flex-wrap:wrap}.social-links a{font-weight:700}.copyright{text-align:center;padding:17px 12px;background:#0b2d2d;color:#dce9e9;font-size:.9rem}
-.contact-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}.contact-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #e7eeee}.contact-item:last-child{border-bottom:0}.contact-item h4{margin:0;color:var(--gw-teal)}.contact-item p{margin:3px 0;color:var(--gw-muted)}.contact-form form{display:grid;gap:13px}.contact-form input,.contact-form textarea{width:100%;padding:13px;border:1px solid #cbdada;border-radius:8px;background:#fff}.contact-form button{background:var(--gw-teal);color:#fff;border:0;border-radius:8px;padding:13px;font-weight:800;cursor:pointer}.contact-form button:hover{background:#006d6d}
-#loading-spinner{display:none}.spinner{width:34px;height:34px;border:4px solid #dceeee;border-top-color:var(--gw-teal);border-radius:50%;animation:gwspin .8s linear infinite}@keyframes gwspin{to{transform:rotate(360deg)}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:900px){.header-content{min-height:68px}.menu-toggle{display:block}header nav{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 12px 18px rgba(0,0,0,.12);display:none;max-height:calc(100vh - 70px);overflow-y:auto}header nav.open{display:block}header nav ul{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 18px}header nav a{padding:13px 15px;border-bottom:1px solid #edf2f2;border-radius:5px}.hero{padding:64px 0}section:not(.hero){padding:42px 0}}
-@media(max-width:480px){.container{width:calc(100% - 28px)}.logo{font-size:1.22rem}.hero{padding:54px 0}.hero p{font-size:1rem}.about-card,.value-box,.feature-card,.contact-info,.contact-form{padding:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-</style>
-<link rel="canonical" href="https://gainwaveapp.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Gain Wave App"><meta property="og:title" content="Earn Online with Gain Wave App | Earn Through Referrals"><meta property="og:description" content="Discover how Gain Wave App describes its five-level referral program, account activation requirements and referral tools."><meta property="og:url" content="https://gainwaveapp.com/">
+        @media (max-width: 360px) {
+            .nav-actions .btn-primary {
+                display: none;
+            }
+
+            .brand-name {
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <!-- Loading Spinner -->
-<div id="loading-spinner">
-  <div class="spinner"></div>
-</div>
-    <!-- Header -->
-    <header><div class="container header-content"><a class="logo" href="index.html" aria-label="Gain Wave App home">Gain Wave <span>App</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">☰</button><nav id="mainNav" aria-label="Main navigation"><ul>
-<li><a href="index.html" aria-current="page">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="referals.html">Referral System</a></li><li><a href="calculator.html">Calculator</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener noreferrer">Channel</a></li><li><a class="nav-cta" href="https://web.gainwaveapp.com/auth/register?ref=GWADM" target="_blank" rel="noopener noreferrer">Create Account</a></li><li><a href="https://web.gainwaveapp.com/auth/login" target="_blank" rel="noopener noreferrer">Login</a></li>
-</ul></nav></div></header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-content">
-            <h1>Earn Through Referrals</h1>
-            <p>The best referral app to grow your income online</p>
-            <a href="https://web.gainwaveapp.com/auth/register?ref=GWADM"
-               class="download-btn-large" target="_blank" rel="noopener">
-               Create Account
+    <!-- HEADER -->
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="brand" aria-label="Gain Wave App Home">
+                <div class="brand-mark">G</div>
+                <div class="brand-name">
+                    GAIN WAVE
+                    <span>EARN THROUGH REFERRALS</span>
+                </div>
             </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="referals.html">Referral System</a>
+                <a href="calculator.html">Calculator</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener noreferrer">Community</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="https://web.gainwaveapp.com/auth/login" class="btn btn-outline login-btn">Login</a>
+                <a href="https://web.gainwaveapp.com/auth/register?ref=GWADM" class="btn btn-primary">Join Now</a>
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks"
+                >☰</button>
+            </div>
+
         </div>
-    </section>
+    </header>
 
-    <!-- Features Section -->
-    <section class="features">
-        <div class="container">
-            <div class="section-title">
-                <h2>Amazing Features</h2>
-                <p>Everything you need to succeed</p>
-            </div>
+    <main>
 
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-wallet"></i></div>
-                    <h3>Instant Earnings</h3>
-                    <p>Track your USDT earnings anytime in real-time</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-users"></i></div>
-                    <h3>5 Levels Income</h3>
-                    <p>Earn from up to 5 referral levels deep</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Unlimited Growth</h3>
-                    <p>Build a global earning network with no limits</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container hero-content">
 
-    <!-- Referral System Section - Updated to match referals.html -->
-    <section class="referral">
-        <div class="container">
-            <div class="section-title">
-                <h2>Referral Income System</h2>
-                <p>Earn up to <strong>20 USDT</strong> from one referral chain</p>
-            </div>
+                <span class="eyebrow">WELCOME TO GAIN WAVE APP</span>
 
-            <!-- Visual Referral Flow -->
-            <div class="referral-flow">
-                <div class="level-circle">A<br><span>10 USDT</span></div>
-                <div class="level-circle">B<br><span>5 USDT</span></div>
-                <div class="level-circle">C<br><span>3 USDT</span></div>
-                <div class="level-circle">D<br><span>1 USDT</span></div>
-                <div class="level-circle">E<br><span>1 USDT</span></div>
-            </div>
+                <h1>
+                    Earn Through <span>Referrals</span>
+                </h1>
 
-            <!-- Referral Table -->
-            <div class="referral-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Level</th>
-                            <th>Referral Type</th>
-                            <th>Earnings</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>A</td>
-                            <td>Direct Referrals</td>
-                            <td>10 USDT</td>
-                        </tr>
-                        <tr>
-                            <td>B</td>
-                            <td>Invited by Level A</td>
-                            <td>5 USDT</td>
-                        </tr>
-                        <tr>
-                            <td>C</td>
-                            <td>Invited by Level B</td>
-                            <td>3 USDT</td>
-                        </tr>
-                        <tr>
-                            <td>D</td>
-                            <td>Invited by Level C</td>
-                            <td>1 USDT</td>
-                        </tr>
-                        <tr>
-                            <td>E</td>
-                            <td>Invited by Level D</td>
-                            <td>1 USDT</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            
-            <!-- Total Earnings Summary -->
-            <div style="text-align: center; margin: 40px 0; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px;">
-                <h3 style="color: #FFD700; margin-bottom: 10px;">Total Potential Earnings</h3>
-                <p style="font-size: 1.2rem; color: white;">
-                    <strong style="font-size: 2rem; color: #FFD700;">20 USDT</strong> per complete referral chain
+                <p>
+                    Discover a digital platform built around connections,
+                    collaboration and a structured five-level referral system.
+                    Explore the platform and learn how it works.
                 </p>
-                <p style="color: rgba(255, 255, 255, 0.8); margin-top: 10px;">
-                    Earn from 5 levels of your network • Unlimited referrals • Instant payments
+
+                <div class="hero-buttons">
+                    <a
+                        href="https://web.gainwaveapp.com/auth/register?ref=GWADM"
+                        class="btn btn-gold"
+                    >Create Your Account</a>
+
+                    <a href="about.html" class="btn btn-outline" style="color:white;border-color:white;">
+                        Discover Gain Wave
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section>
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="small-title">Why Gain Wave App?</span>
+                    <h2>Explore Our Platform Features</h2>
+                    <p>
+                        Discover the tools and features designed to help
+                        members manage their referral activities.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">↗</div>
+                        <h3>Five-Level Referral System</h3>
+                        <p>
+                            Explore the five-level referral structure
+                            and its defined commission rates.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">◎</div>
+                        <h3>Personal Dashboard</h3>
+                        <p>
+                            Access your account and follow your referral
+                            information through your dashboard.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">♧</div>
+                        <h3>Referral Network</h3>
+                        <p>
+                            Share your referral link and introduce
+                            the platform to people interested in learning
+                            about it.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">◈</div>
+                        <h3>Digital Access</h3>
+                        <p>
+                            Access the platform online using your
+                            smartphone, tablet or computer.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">✓</div>
+                        <h3>Account Management</h3>
+                        <p>
+                            Manage your account and review available
+                            platform features in one place.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">◎</div>
+                        <h3>Community Updates</h3>
+                        <p>
+                            Follow our official communication channels
+                            to stay informed about announcements and updates.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- REFERRAL SYSTEM -->
+        <section class="referral">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="small-title">Our Referral Structure</span>
+                    <h2>Five Levels of Referral Commissions</h2>
+                    <p>
+                        Gain Wave App uses a five-level referral structure
+                        with defined commission rates for qualifying activity.
+                    </p>
+                </div>
+
+                <div class="referral-flow">
+                    <div class="level-circle">A<span>10 USDT</span></div>
+                    <div class="level-circle">B<span>5 USDT</span></div>
+                    <div class="level-circle">C<span>3 USDT</span></div>
+                    <div class="level-circle">D<span>1 USDT</span></div>
+                    <div class="level-circle">E<span>1 USDT</span></div>
+                </div>
+
+                <div class="referral-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Referral Type</th>
+                                <th>Commission Rate</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>A</td>
+                                <td>Direct Referrals</td>
+                                <td>10 USDT</td>
+                            </tr>
+                            <tr>
+                                <td>B</td>
+                                <td>Invited by Level A</td>
+                                <td>5 USDT</td>
+                            </tr>
+                            <tr>
+                                <td>C</td>
+                                <td>Invited by Level B</td>
+                                <td>3 USDT</td>
+                            </tr>
+                            <tr>
+                                <td>D</td>
+                                <td>Invited by Level C</td>
+                                <td>1 USDT</td>
+                            </tr>
+                            <tr>
+                                <td>E</td>
+                                <td>Invited by Level D</td>
+                                <td>1 USDT</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="referral-summary">
+                    <h3>Sum of the Five Listed Rates</h3>
+                    <strong>20 USDT</strong>
+                    <p>
+                        The total of the five displayed commission rates.
+                        This is not a guaranteed payment from one registration.
+                    </p>
+                </div>
+
+                <p class="referral-disclaimer">
+                    Commissions depend on qualifying account activations,
+                    eligibility and applicable platform rules. Referral
+                    participation does not guarantee earnings.
                 </p>
-            </div>
-            
-            <!-- Quick Activation Info -->
-            <div style="background: rgba(255, 215, 0, 0.1); border: 2px solid rgba(255, 215, 0, 0.3); border-radius: 10px; padding: 25px; margin: 30px 0; text-align: center;">
-                <h4 style="color: #FFD700; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
-                    <i class="fas fa-bolt"></i> Quick Start Guide
-                </h4>
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 20px;">
-                    <div style="background: white; padding: 15px 25px; border-radius: 8px; color: #333; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
-                        <i class="fas fa-user-plus" style="color: #008080; margin-right: 8px;"></i> 1. Register Free
-                    </div>
-                    <div style="background: white; padding: 15px 25px; border-radius: 8px; color: #333; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
-                        <i class="fas fa-key" style="color: #008080; margin-right: 8px;"></i> 2. Activate with 30 USDT
-                    </div>
-                    <div style="background: white; padding: 15px 25px; border-radius: 8px; color: #333; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
-                        <i class="fas fa-share-alt" style="color: #008080; margin-right: 8px;"></i> 3. Share & Earn
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Video Section -->
-    <section class="video-section">
-        <div class="container">
-            <div class="section-title">
-                <h2>How Gain Wave App Works</h2>
-                <p>Watch and learn how to earn through referrals</p>
-            </div>
+                <div class="activation-box">
+                    <h3>How to Get Started</h3>
 
-    <!-- Video Section -->
-    <section class="video-section">
-<div class="video-wrapper youtube-video">
-    
-<iframe width="1410" height="500" src="https://www.youtube.com/embed/JCcN4tPEOgY" 
-    title="How To Make Your First $5000 In 2026 For Beginners! (make money online)" 
-    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; 
-    web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-            
-            <!-- Video Description -->
-            <div style="max-width: 800px; margin: 40px auto 0; text-align: center; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
-                <h3 style="color: #008080; margin-bottom: 15px;">Start Your Earning Journey in 3 Easy Steps</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 25px;">
-                    <div>
-                        <div style="width: 50px; height: 50px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin: 0 auto 15px;">1</div>
-                        <h4 style="color: #1e3c72; margin-bottom: 10px;">Download & Register</h4>
-                        <p style="color: #666;">Get the app and create your free account</p>
-                    </div>
-                    <div>
-                        <div style="width: 50px; height: 50px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin: 0 auto 15px;">2</div>
-                        <h4 style="color: #1e3c72; margin-bottom: 10px;">Activate Account</h4>
-                        <p style="color: #666;">Deposit 30 USDT to activate all features</p>
-                    </div>
-                    <div>
-                        <div style="width: 50px; height: 50px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin: 0 auto 15px;">3</div>
-                        <h4 style="color: #1e3c72; margin-bottom: 10px;">Share & Earn</h4>
-                        <p style="color: #666;">Share your referral link and earn from 5 levels</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <div class="activation-steps">
+                        <div class="activation-step">
+                            <span>01</span>
+                            Create an Account
+                        </div>
 
-    <!-- Testimonials Section -->
-    <section class="features" style="background: #f8f9fa;">
-        <div class="container">
-            <div class="section-title">
-                <h2>Success Stories</h2>
-                <p>See what our users are saying</p>
-            </div>
-            
-            <div class="features-grid">
-                <div class="feature-card" style="text-align: left;">
-                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
-                        <div style="width: 50px; height: 50px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-right: 15px;">JS</div>
-                        <div>
-                            <h4 style="color: #1e3c72; margin: 0;">John S.</h4>
-                            <p style="color: #666; font-size: 0.9rem;">Earning since March 2024</p>
+                        <div class="activation-step">
+                            <span>02</span>
+                            Verify and Activate
+                        </div>
+
+                        <div class="activation-step">
+                            <span>03</span>
+                            Share Your Referral Link
                         </div>
                     </div>
-                    <p style="color: #555; font-style: italic; line-height: 1.6;">"I activated my account with 30 USDT and within a month, I've earned over 200 USDT from referrals. The 5-level system really works!"</p>
                 </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
-                        <div style="width: 50px; height: 50px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-right: 15px;">MD</div>
-                        <div>
-                            <h4 style="color: #1e3c72; margin: 0;">Maria D.</h4>
-                            <p style="color: #666; font-size: 0.9rem;">Earning since January 2024</p>
-                        </div>
-                    </div>
-                    <p style="color: #555; font-style: italic; line-height: 1.6;">"The activation fee was worth it. I've built a network of 50+ people and earn passive income every day from my referrals."</p>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
-                        <div style="width: 50px; height: 50px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-right: 15px;">AK</div>
-                        <div>
-                            <h4 style="color: #1e3c72; margin: 0;">Alex K.</h4>
-                            <p style="color: #666; font-size: 0.9rem;">Earning since February 2024</p>
-                        </div>
-                    </div>
-                    <p style="color: #555; font-style: italic; line-height: 1.6;">"Best decision I made! The 30 USDT activation opened up earning from 5 levels. My network keeps growing and so do my earnings."</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- CTA Section -->
-    <section class="cta">
+                <div style="text-align:center;margin-top:30px;">
+                    <a href="referals.html" class="btn btn-gold">
+                        Explore Referral Details
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VIDEO -->
+        <section class="video-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="small-title">Learn About the Platform</span>
+                    <h2>How Gain Wave App Works</h2>
+                    <p>
+                        Watch the video to learn more about the platform
+                        and how members can participate.
+                    </p>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe
+                        src="https://www.youtube.com/embed/JCcN4tPEOgY"
+                        title="How Gain Wave App Works"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="video-description">
+                    <h3>Understand the Basic Steps</h3>
+
+                    <div class="video-steps">
+
+                        <div class="video-step">
+                            <div class="number">1</div>
+                            <h4>Create an Account</h4>
+                            <p>
+                                Register on the official website
+                                and verify your email address.
+                            </p>
+                        </div>
+
+                        <div class="video-step">
+                            <div class="number">2</div>
+                            <h4>Activate Your Account</h4>
+                            <p>
+                                Complete the one-time 30 USDT
+                                activation process.
+                            </p>
+                        </div>
+
+                        <div class="video-step">
+                            <div class="number">3</div>
+                            <h4>Share Your Link</h4>
+                            <p>
+                                Access your referral link and share
+                                accurate information about the platform.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section>
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="small-title">Getting Started</span>
+                    <h2>How to Join Gain Wave App</h2>
+                    <p>
+                        Follow these steps to understand the registration
+                        and participation process.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Register</h3>
+                        <p>
+                            Visit the official website and create
+                            your personal account.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Verify Your Email</h3>
+                        <p>
+                            Confirm your email address using the
+                            verification instructions provided.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Activate Your Account</h3>
+                        <p>
+                            Complete the one-time 30 USDT activation
+                            payment as instructed on the platform.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Access Your Referral Link</h3>
+                        <p>
+                            Find your personal referral link
+                            inside your account dashboard.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <h3>Share Information</h3>
+                        <p>
+                            Explain the platform and its conditions
+                            honestly to people who may be interested.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">6</div>
+                        <h3>Monitor Your Activity</h3>
+                        <p>
+                            Follow your qualifying referral activity
+                            and eligible commissions in your dashboard.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="notice">
+                    <h3>Important Information</h3>
+                    <p>
+                        The one-time account activation amount is 30 USDT.
+                        Activation is required before qualifying for
+                        commissions. Eligible withdrawals are processed
+                        through Binance. Mobile money withdrawals are not
+                        currently supported. Always review the platform's
+                        terms and payment instructions before participating.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DOWNLOAD APP -->
+        <section class="download-section">
+            <div class="container">
+
+                <div class="download-card">
+                    <div class="download-icon">G</div>
+
+                    <span class="small-title">Access Gain Wave</span>
+
+                    <h2>Take Gain Wave App With You</h2>
+
+                    <p>
+                        Access the platform from your smartphone.
+                        Use the official download link below if you
+                        want to install the Android app.
+                    </p>
+
+                    <a
+                        href="https://drive.google.com/file/d/1hOLOmZ6KCkiEx2EnZMiqqVu9WcWGEDX1/view?usp=sharing"
+                        class="btn btn-primary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Download Android App</a>
+
+                    <p style="font-size:12px;margin-top:17px;margin-bottom:0;">
+                        You can also use the web platform directly.
+                    </p>
+
+                    <a
+                        href="https://web.gainwaveapp.com/auth/login"
+                        style="display:inline-block;color:var(--primary);font-weight:800;margin-top:10px;"
+                    >Open Web App</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+
+                <h2>Ready to Discover Gain Wave App?</h2>
+
+                <p>
+                    Explore the platform, understand the referral structure
+                    and review the participation requirements before
+                    deciding whether to join.
+                </p>
+
+                <div class="hero-buttons">
+                    <a
+                        href="https://web.gainwaveapp.com/auth/register?ref=GWADM"
+                        class="btn btn-gold"
+                    >Create Your Account</a>
+
+                    <a href="about.html" class="btn btn-outline" style="color:white;border-color:white;">
+                        Learn About Us
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
         <div class="container">
-            <h2>Ready to Start Earning?</h2>
-            <p>Download Gain Wave App, activate your account, and start building your income today</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 30px;">
-                <a class="download-btn-large" href="https://drive.google.com/file/d/1hOLOmZ6KCkiEx2EnZMiqqVu9WcWGEDX1/view?usp=sharing" target="_blank" rel="noopener">
-                    <i class="fab fa-android"></i> Download App
-                </a>
-                <a href="https://web.gainwaveapp.com/auth/register?ref=GWADM" target="_blank" rel="noopener" style="background: #FFD700; color: #000; padding: 16px 40px; border-radius: 30px; font-weight: 700; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 10px;">
-                    <i class="fas fa-key"></i> Create Account
-                </a>
+
+            <div class="footer-grid">
+
+                <div class="footer-column">
+                    <div class="footer-brand">GAIN WAVE APP</div>
+
+                    <p>
+                        Earn Through Referrals. Connect with people,
+                        share opportunities and explore our digital
+                        referral platform.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="referals.html">Referral System</a>
+                    <a href="calculator.html">Calculator</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Account</h3>
+
+                    <a href="https://web.gainwaveapp.com/auth/register?ref=GWADM">Create Account</a>
+                    <a href="https://web.gainwaveapp.com/auth/login">Login</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+
+                    <a href="mailto:support@gainwaveapp.com">support@gainwaveapp.com</a>
+
+                    <a
+                        href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >WhatsApp Channel</a>
+
+                    <a
+                        href="https://www.youtube.com/@GainWaveApp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >YouTube</a>
+
+                    <a
+                        href="https://www.instagram.com/gain.wave_app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Instagram</a>
+
+                    <a
+                        href="https://x.com/Gain_Wave"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >X / Twitter</a>
+                </div>
+
             </div>
-            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.9;">
-                <i class="fas fa-info-circle"></i> Account activation requires 30 USDT deposit
-            </p>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    Gain Wave App. All rights reserved.
+                </p>
+
+                <p>Earn Through Referrals.</p>
+            </div>
+
         </div>
-    </section>
+    </footer>
 
-    <!-- Footer -->
-    <footer><div class="footer-content"><div><h3>Gain Wave App</h3><p>Earn Through Referrals</p><p>Learn about the referral program, review its requirements, and make informed decisions.</p></div><div><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="referals.html">Referral System</a></li><li><a href="calculator.html">Earnings Calculator</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div><div><h3>Connect With Us</h3><div class="social-links"><a href="https://www.youtube.com/@GainWaveApp" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/gain.wave_app/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://x.com/Gain_Wave" target="_blank" rel="noopener noreferrer">X</a></div><p><a href="mailto:support@gainwaveapp.com">support@gainwaveapp.com</a></p><p><a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a></p></div></div><div class="copyright">© <span id="currentYear">2026</span> Gain Wave App. All rights reserved.</div></footer>
-
-    <!-- External JavaScript -->
-    
-    <!-- Additional Scripts for index.html -->
+    <!-- BUILT-IN JAVASCRIPT -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Animate table rows on scroll for index.html
-            const observerOptions = {
-                threshold: 0.2,
-                rootMargin: '0px 0px -50px 0px'
-            };
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const rows = entry.target.querySelectorAll('tr');
-                        rows.forEach((row, index) => {
-                            setTimeout(() => {
-                                row.style.opacity = '1';
-                                row.style.transform = 'translateY(0)';
-                            }, index * 200);
-                        });
-                    }
-                });
-            }, observerOptions);
-            
-            // Observe table in index.html
-            const table = document.querySelector('.referral-table');
-            if (table) {
-                const rows = table.querySelectorAll('tr');
-                rows.forEach(row => {
-                    row.style.opacity = '0';
-                    row.style.transform = 'translateY(20px)';
-                    row.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                });
-                observer.observe(table);
+        (function () {
+            "use strict";
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            function closeMenu() {
+                navLinks.classList.remove("open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+                menuToggle.textContent = "☰";
             }
-            
-            // Animate level circles on scroll for index.html
-            const circleObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const circles = document.querySelectorAll('.level-circle');
-                        circles.forEach((circle, index) => {
-                            setTimeout(() => {
-                                circle.style.opacity = '1';
-                                circle.style.transform = 'scale(1)';
-                            }, index * 300);
-                        });
-                    }
-                });
-            }, { threshold: 0.3 });
-            
-            const flowSection = document.querySelector('.referral-flow');
-            if (flowSection) {
-                const circles = document.querySelectorAll('.level-circle');
-                circles.forEach(circle => {
-                    circle.style.opacity = '0';
-                    circle.style.transform = 'scale(0.5)';
-                    circle.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                });
-                circleObserver.observe(flowSection);
-            }
-            
-            // Animate feature cards
-            const featureObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const cards = entry.target.querySelectorAll('.feature-card');
-                        cards.forEach((card, index) => {
-                            setTimeout(() => {
-                                card.style.opacity = '1';
-                                card.style.transform = 'translateY(0)';
-                            }, index * 300);
-                        });
-                    }
-                });
-            }, { threshold: 0.2 });
-            
-            const featuresSection = document.querySelector('.features-grid');
-            if (featuresSection) {
-                const cards = featuresSection.querySelectorAll('.feature-card');
-                cards.forEach(card => {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(30px)';
-                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                });
-                featureObserver.observe(featuresSection);
-            }
-        });
+
+            menuToggle.addEventListener("click", function () {
+                const isOpen = navLinks.classList.toggle("open");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    isOpen
+                        ? "Close navigation menu"
+                        : "Open navigation menu"
+                );
+
+                menuToggle.textContent = isOpen ? "✕" : "☰";
+            });
+
+            navLinks.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", closeMenu);
+            });
+
+            document.addEventListener("click", function (event) {
+                if (
+                    !navLinks.contains(event.target) &&
+                    !menuToggle.contains(event.target)
+                ) {
+                    closeMenu();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeMenu();
+                }
+            });
+
+            window.addEventListener("resize", function () {
+                if (window.innerWidth > 850) {
+                    closeMenu();
+                }
+            });
+
+            document.getElementById("currentYear").textContent =
+                new Date().getFullYear();
+
+        })();
     </script>
-<script>
 
-(function(){
- const toggle=document.getElementById('menuToggle');
- const nav=document.querySelector('header nav');
- if(toggle&&nav){
-   toggle.setAttribute('aria-expanded','false');
-   toggle.addEventListener('click',function(){
-     const open=nav.classList.toggle('open');
-     toggle.setAttribute('aria-expanded',String(open));
-     toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-     toggle.textContent=open?'×':'☰';
-   });
-   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-     nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';
-   }));
-   document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}});
- }
- const year=document.getElementById('currentYear');if(year)year.textContent=new Date().getFullYear();
-})();
-
-</script>
 </body>
-
-
 </html>
-
-
-
-
-
-
-
-
