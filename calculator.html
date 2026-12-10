@@ -597,6 +597,72 @@ footer{background:#123b3b;color:#fff;padding:42px 0 0}footer .footer-content,.fo
 @media(max-width:480px){.container{width:calc(100% - 28px)}.logo{font-size:1.22rem}.hero{padding:54px 0}.hero p{font-size:1rem}.about-card,.value-box,.feature-card,.contact-info,.contact-form{padding:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Reliable mobile navigation fix */
+header { position: sticky; top: 0; z-index: 9999; }
+header .header-content { position: relative; }
+header .menu-toggle {
+    display: none;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: #008080;
+    color: #ffffff;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+header nav { display: block; }
+header nav ul { display: flex; }
+@media (max-width: 900px) {
+    header .header-content { flex-wrap: wrap; }
+    header .menu-toggle { display: inline-flex; }
+    header nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+        background: #ffffff;
+        border-top: 1px solid #e6eeee;
+        box-shadow: 0 12px 22px rgba(0,0,0,.14);
+        z-index: 10000;
+    }
+    header nav.open { display: block; }
+    header nav ul {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        margin: 0;
+        padding: 8px 14px 16px;
+        list-style: none;
+    }
+    header nav li { display: block; width: 100%; }
+    header nav a {
+        display: block;
+        width: 100%;
+        padding: 14px 12px;
+        border-bottom: 1px solid #edf2f2;
+        border-radius: 0;
+        color: #24343b;
+        text-align: left;
+    }
+    header nav a.nav-cta { margin-top: 8px; border-radius: 7px; text-align: center; }
+}
+@media (min-width: 901px) {
+    header nav { display: block !important; }
+}
+
 </style>
 
 <meta name="description" content="Estimate potential referral commissions using the stated five-level Gain Wave App rates. Results are not guaranteed income.">
@@ -968,28 +1034,72 @@ Calculate your own: ${window.location.href}`;
         // Initialize when page loads
         document.addEventListener('DOMContentLoaded', initCalculator);
     </script>
+
+
 <script>
+(function () {
+    function setupGainWaveMobileNav() {
+        const header = document.querySelector('header');
+        const toggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('mainNav');
+        if (!header || !toggle || !nav) return;
 
-(function(){
- const toggle=document.getElementById('menuToggle');
- const nav=document.querySelector('header nav');
- if(toggle&&nav){
-   toggle.setAttribute('aria-expanded','false');
-   toggle.addEventListener('click',function(){
-     const open=nav.classList.toggle('open');
-     toggle.setAttribute('aria-expanded',String(open));
-     toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-     toggle.textContent=open?'×':'☰';
-   });
-   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-     nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';
-   }));
-   document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}});
- }
- const year=document.getElementById('currentYear');if(year)year.textContent=new Date().getFullYear();
+        const mobileQuery = window.matchMedia('(max-width: 900px)');
+
+        function setMenu(open) {
+            const shouldOpen = Boolean(open) && mobileQuery.matches;
+            nav.classList.toggle('open', shouldOpen);
+            nav.style.display = mobileQuery.matches ? (shouldOpen ? 'block' : 'none') : 'block';
+            toggle.setAttribute('aria-expanded', String(shouldOpen));
+            toggle.setAttribute('aria-label', shouldOpen ? 'Close navigation' : 'Open navigation');
+            toggle.textContent = shouldOpen ? '×' : '☰';
+        }
+
+        toggle.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+
+        nav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (mobileQuery.matches) setMenu(false);
+            });
+        });
+
+        document.addEventListener('click', function (event) {
+            if (mobileQuery.matches && !header.contains(event.target)) setMenu(false);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') setMenu(false);
+        });
+
+        function handleViewportChange() {
+            setMenu(false);
+            if (!mobileQuery.matches) {
+                nav.style.display = 'block';
+                nav.classList.remove('open');
+            }
+        }
+
+        if (mobileQuery.addEventListener) {
+            mobileQuery.addEventListener('change', handleViewportChange);
+        } else {
+            mobileQuery.addListener(handleViewportChange);
+        }
+
+        handleViewportChange();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupGainWaveMobileNav);
+    } else {
+        setupGainWaveMobileNav();
+    }
 })();
-
 </script>
+
 </body>
 
 </html>
