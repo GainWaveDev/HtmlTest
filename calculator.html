@@ -2,1041 +2,1467 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="uP0OG2F8DgKw16-Bw2hdFiG_H06ZFGoR0_B4iEGtric">
-
-  <title>Earnings Calculator | Gain Wave App</title>
-  <meta name="description" content="Estimate your potential five-level referral commissions with the Gain Wave App earnings calculator.">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#008080">
-  <link rel="canonical" href="https://gainwaveapp.com/calculator.html">
-
-  <style>
-    :root {
-      --teal: #008080;
-      --dark-teal: #006666;
-      --gold: #FFD700;
-      --light-teal: #EBFEFE;
-      --white: #ffffff;
-      --text: #263746;
-      --muted: #667781;
-      --shadow: 0 5px 20px rgba(0,0,0,.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      line-height: 1.6;
-      background: var(--white);
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    .container {
-      width: 92%;
-      max-width: 1150px;
-      margin: auto;
-    }
-
-    /* HEADER */
-    header {
-      background: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: var(--shadow);
-    }
-
-    .header-content {
-      min-height: 75px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      position: relative;
-    }
-
-    .logo {
-      color: var(--teal);
-      font-size: 25px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: #c9a900;
-    }
-
-    nav ul {
-      display: flex;
-      align-items: center;
-      list-style: none;
-      gap: 5px;
-    }
-
-    nav a {
-      display: block;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: bold;
-      padding: 10px 12px;
-      border-radius: 6px;
-      transition: .2s;
-    }
-
-    nav a:hover,
-    nav a.active {
-      background: var(--teal);
-      color: var(--white);
-    }
-
-    nav a.nav-cta {
-      background: var(--gold);
-      color: #222;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: none;
-      background: var(--teal);
-      color: white;
-      font-size: 25px;
-      padding: 7px 13px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    /* HERO */
-    .hero {
-      background: linear-gradient(135deg, #006666, #008080, #1e3c72);
-      color: white;
-      text-align: center;
-      padding: 75px 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 5vw, 45px);
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      max-width: 750px;
-      margin: auto;
-      font-size: 17px;
-    }
-
-    /* MAIN */
-    main {
-      padding: 55px 0;
-      background: #f8ffff;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .section-heading h2 {
-      color: var(--teal);
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-    }
-
-    .calculator-layout {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 25px;
-      align-items: start;
-    }
-
-    .calculator-card {
-      background: white;
-      padding: 28px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      border: 1px solid #e3eeee;
-    }
-
-    .calculator-card h3 {
-      color: var(--teal);
-      font-size: 22px;
-      margin-bottom: 20px;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .preset {
-      border: 1px solid #b9dddd;
-      color: var(--teal);
-      background: var(--light-teal);
-      padding: 9px 13px;
-      border-radius: 25px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .preset:hover,
-    .preset.active {
-      background: var(--teal);
-      color: white;
-    }
-
-    .input-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .input-group {
-      padding: 13px;
-      background: #f7fbfb;
-      border-radius: 9px;
-      border-left: 4px solid var(--teal);
-    }
-
-    .input-group label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 7px;
-      font-size: 14px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #cbdada;
-      border-radius: 6px;
-      font-size: 16px;
-      outline-color: var(--teal);
-    }
-
-    .input-group small {
-      color: var(--muted);
-      display: block;
-      margin-top: 5px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .btn {
-      border: none;
-      padding: 12px 20px;
-      border-radius: 25px;
-      font-weight: bold;
-      cursor: pointer;
-      display: inline-block;
-      text-align: center;
-    }
-
-    .btn-primary {
-      background: var(--teal);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--dark-teal);
-    }
-
-    .btn-secondary {
-      background: white;
-      color: var(--teal);
-      border: 1px solid var(--teal);
-    }
-
-    /* RESULTS */
-    .result-card {
-      background: linear-gradient(145deg, #006666, #008080, #1e3c72);
-      color: white;
-      padding: 28px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .result-card h3 {
-      text-align: center;
-      font-size: 22px;
-    }
-
-    .result-card .subtitle {
-      text-align: center;
-      color: #e5ffff;
-      margin-top: 5px;
-    }
-
-    .total {
-      text-align: center;
-      font-size: clamp(27px, 5vw, 38px);
-      font-weight: 900;
-      color: var(--gold);
-      margin: 20px 0;
-      overflow-wrap: anywhere;
-    }
-
-    .breakdown {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .level-result {
-      background: rgba(255,255,255,.1);
-      padding: 13px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,.2);
-    }
-
-    .level-result span {
-      display: block;
-      font-size: 14px;
-      color: #e5ffff;
-    }
-
-    .level-result strong {
-      color: var(--gold);
-      font-size: 17px;
-    }
-
-    .result-note {
-      margin-top: 18px;
-      font-size: 13px;
-      text-align: center;
-      color: #fff4b0;
-    }
-
-    /* COMMISSION STRUCTURE */
-    .structure {
-      margin-top: 55px;
-    }
-
-    .rates {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 15px;
-    }
-
-    .rate-card {
-      background: white;
-      padding: 20px 12px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      border: 1px solid #e2eeee;
-    }
-
-    .rate-card .level {
-      background: var(--light-teal);
-      color: var(--teal);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      margin: auto;
-      font-weight: bold;
-    }
-
-    .rate-card h4 {
-      margin: 10px 0 5px;
-    }
-
-    .rate-card strong {
-      color: var(--teal);
-      font-size: 22px;
-    }
-
-    .rate-card p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* NOTICE */
-    .notice {
-      margin-top: 30px;
-      background: #fff9dc;
-      border: 1px solid #f0df83;
-      border-radius: 10px;
-      padding: 22px;
-    }
-
-    .notice h3 {
-      color: #655500;
-      margin-bottom: 8px;
-    }
-
-    .notice p {
-      color: #5c5638;
-      font-size: 14px;
-      margin: 7px 0;
-    }
-
-    /* CTA */
-    .cta {
-      margin-top: 35px;
-      padding: 40px 20px;
-      background: var(--light-teal);
-      text-align: center;
-      border-radius: 14px;
-    }
-
-    .cta h2 {
-      color: var(--teal);
-      margin-bottom: 10px;
-    }
-
-    .cta p {
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    /* FOOTER */
-    footer {
-      background: #123b3b;
-      color: white;
-      padding-top: 40px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 30px;
-      padding-bottom: 30px;
-    }
-
-    footer h3 {
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    footer p {
-      margin: 8px 0;
-      color: #e1eeee;
-    }
-
-    footer ul {
-      list-style: none;
-    }
-
-    footer li {
-      margin: 8px 0;
-    }
-
-    footer a {
-      color: white;
-    }
-
-    footer a:hover {
-      color: var(--gold);
-    }
-
-    .copyright {
-      text-align: center;
-      padding: 17px;
-      background: #0b2d2d;
-      color: #dce9e9;
-      font-size: 14px;
-    }
-
-    /* MOBILE NAVIGATION */
-    @media(max-width: 900px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      header nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: -4.35%;
-        right: -4.35%;
-        background: white;
-        box-shadow: 0 10px 20px rgba(0,0,0,.15);
-        max-height: calc(100vh - 75px);
-        overflow-y: auto;
-      }
-
-      header nav.open {
-        display: block;
-      }
-
-      nav ul {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px 4%;
-        gap: 0;
-      }
-
-      nav li {
-        width: 100%;
-      }
-
-      nav a {
-        padding: 13px;
-        border-bottom: 1px solid #eee;
-      }
-
-      nav a.nav-cta {
-        margin-top: 8px;
-        text-align: center;
-      }
-
-      .calculator-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .rates {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media(max-width: 560px) {
-      .hero {
-        padding: 55px 15px;
-      }
-
-      main {
-        padding: 38px 0;
-      }
-
-      .calculator-card,
-      .result-card {
-        padding: 20px;
-      }
-
-      .input-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .rates {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .buttons {
-        flex-direction: column;
-      }
-
-      .buttons .btn {
-        width: 100%;
-      }
-    }
-
-    @media(max-width: 360px) {
-      .rates,
-      .breakdown {
-        grid-template-columns: 1fr;
-      }
-
-      .logo {
-        font-size: 21px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Referral Income Calculator | Gain Wave App</title>
+
+    <meta name="description" content="Calculate hypothetical five-level referral income with the Gain Wave App calculator. Explore potential referral commissions and understand how the system works.">
+
+    <meta name="keywords" content="Gain Wave App, referral calculator, online income calculator, referral earnings, five level referral system">
+
+    <meta name="author" content="Gain Wave App">
+    <meta name="google-site-verification" content="uP0OG2F8DgKw16-Bw2hdFiG_H06ZFGoR0_B4iEGtric">
+
+    <link rel="canonical" href="https://gainwaveapp.com/calculator.html">
+
+    <meta property="og:title" content="Gain Wave App - Referral Income Calculator">
+    <meta property="og:description" content="Explore hypothetical referral commissions using the Gain Wave App five-level calculator.">
+    <meta property="og:url" content="https://gainwaveapp.com/calculator.html">
+    <meta property="og:type" content="website">
+
+    <meta name="theme-color" content="#008080">
+
+    <style>
+        :root {
+            --primary: #008080;
+            --primary-dark: #006666;
+            --primary-light: #EBFEFE;
+            --gold: #FFD700;
+            --dark: #17252a;
+            --text: #4b5b60;
+            --white: #ffffff;
+            --light: #f5fafa;
+            --border: #dce9e9;
+            --shadow: 0 8px 25px rgba(0, 80, 80, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        /* HEADER */
+
+        .header {
+            width: 100%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: auto;
+            min-height: 76px;
+            padding: 10px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--primary);
+            color: var(--gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #777;
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+        }
+
+        .nav a {
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--primary);
+        }
+
+        .nav .nav-cta {
+            background: var(--primary);
+            color: var(--white);
+            padding: 11px 17px;
+            border-radius: 6px;
+        }
+
+        .nav .nav-cta:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .nav .login-link {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 25px;
+            width: 43px;
+            height: 43px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg, #006d6d, #008080 65%, #009999);
+            color: var(--white);
+            text-align: center;
+            padding: 65px 20px 75px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.16);
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            color: var(--gold);
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #e7ffff;
+            font-size: 16px;
+        }
+
+        /* GENERAL */
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 55px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            color: var(--primary);
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* CALCULATOR */
+
+        .calculator-wrapper {
+            max-width: 850px;
+            margin: -35px auto 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .calculator-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .calculator-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .calculator-top h2 {
+            color: var(--primary);
+            font-size: 23px;
+        }
+
+        .currency-label {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .intro-text {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .level-list {
+            display: grid;
+            gap: 13px;
+        }
+
+        .level-row {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            align-items: center;
+            gap: 15px;
+            padding: 16px;
+            background: #f8fcfc;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+
+        .level-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .level-letter {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: var(--gold);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .level-info strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .level-info small {
+            color: #778589;
+            font-size: 11px;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbdada;
+            border-radius: 6px;
+            outline: none;
+            background: var(--white);
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+        }
+
+        .level-earning {
+            text-align: right;
+        }
+
+        .level-earning small {
+            display: block;
+            color: #78898c;
+            font-size: 11px;
+        }
+
+        .level-earning strong {
+            color: var(--primary);
+            font-size: 17px;
+        }
+
+        /* BUTTONS */
+
+        .presets {
+            margin: 25px 0;
+        }
+
+        .presets p {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .preset-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .preset-btn {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: var(--white);
+            border-radius: 6px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 19px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+
+        /* RESULTS */
+
+        .results {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #006b6b, #008080);
+            border-radius: 12px;
+            padding: 25px;
+            color: var(--white);
+        }
+
+        .results-title {
+            font-size: 15px;
+            color: #e4ffff;
+            margin-bottom: 7px;
+        }
+
+        .total-amount {
+            color: var(--gold);
+            font-size: clamp(30px, 6vw, 42px);
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            border-top: 1px solid rgba(255,255,255,0.25);
+            padding-top: 17px;
+        }
+
+        .result-item span {
+            display: block;
+            font-size: 11px;
+            color: #d7fafa;
+        }
+
+        .result-item strong {
+            font-size: 17px;
+        }
+
+        .disclaimer-small {
+            font-size: 11px;
+            color: #e2ffff;
+            margin-top: 17px;
+            line-height: 1.6;
+        }
+
+        /* COMMISSION STRUCTURE */
+
+        .commission-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        .commission-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .commission-card .letter {
+            background: var(--primary-light);
+            color: var(--primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: bold;
+        }
+
+        .commission-card h3 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .commission-card strong {
+            color: var(--primary);
+            font-size: 21px;
+        }
+
+        .commission-card p {
+            color: #7b898c;
+            font-size: 11px;
+        }
+
+        /* HOW IT WORKS */
+
+        .info-box {
+            background: var(--white);
+            border-left: 4px solid var(--gold);
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-top: 25px;
+        }
+
+        .info-box h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .info-box p {
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .step-card {
+            background: var(--white);
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .step-number {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            font-size: 15px;
+            color: var(--primary);
+            margin-bottom: 7px;
+        }
+
+        .step-card p {
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        /* CTA */
+
+        .cta {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 48px 20px;
+        }
+
+        .cta h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            color: #e2ffff;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: var(--gold);
+            color: #183333;
+            padding: 13px 23px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .cta a:hover {
+            background: #ffe65c;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #073c3c;
+            color: #d7eeee;
+            padding: 45px 0 18px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 30px;
+        }
+
+        .footer h3 {
+            color: var(--gold);
+            margin-bottom: 14px;
+            font-size: 16px;
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: #c1dddd;
+            max-width: 380px;
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            color: #d7eeee;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 17px;
+            text-align: center;
+            font-size: 12px;
+            color: #b6d0d0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-container {
+                position: relative;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 15px 22px 22px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                box-shadow: 0 8px 15px rgba(0,0,0,0.12);
+                max-height: calc(100vh - 76px);
+                overflow-y: auto;
+            }
+
+            .nav.open {
+                display: flex;
+            }
+
+            .nav a {
+                padding: 13px 5px;
+                border-bottom: 1px solid #edf2f2;
+            }
+
+            .nav .nav-cta,
+            .nav .login-link {
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 6px;
+            }
+
+            .commission-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header-container {
+                padding: 10px 15px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .hero {
+                padding: 52px 18px 65px;
+            }
+
+            .calculator-card {
+                padding: 20px 15px;
+            }
+
+            .level-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .level-earning {
+                grid-column: 1 / -1;
+                text-align: left;
+                padding-top: 7px;
+                border-top: 1px solid var(--border);
+            }
+
+            .commission-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .action-buttons .btn {
+                flex: 1;
+            }
+
+            .result-details {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .commission-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .level-row {
+                padding: 12px;
+            }
+
+            .result-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container header-content">
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
 
-    <a href="index.html" class="logo">
-      Gain Wave <span>App</span>
-    </a>
+            <a href="index.html" class="logo">
+                <div class="logo-icon">G</div>
+                <div class="logo-text">
+                    GAIN WAVE
+                    <span>EARN THROUGH REFERRALS</span>
+                </div>
+            </a>
 
-    <button class="menu-toggle" id="menuToggle"
-      type="button" aria-label="Open navigation"
-      aria-expanded="false" aria-controls="mainNav">☰</button>
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+                ☰
+            </button>
 
-    <nav id="mainNav" aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="referals.html">Referral System</a></li>
-        <li><a href="calculator.html" class="active" aria-current="page">Calculator</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-        <li><a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener noreferrer">Channel</a></li>
-        <li><a class="nav-cta" href="https://web.gainwaveapp.com/auth/register?ref=GWADM" target="_blank" rel="noopener noreferrer">Create Account</a></li>
-        <li><a href="https://web.gainwaveapp.com/auth/login" target="_blank" rel="noopener noreferrer">Login</a></li>
-      </ul>
-    </nav>
-
-  </div>
-</header>
-
-<section class="hero">
-  <div class="container">
-    <h1>Gain Wave Earnings Calculator</h1>
-    <p>Explore how referral commissions could add up across your five-level network.</p>
-  </div>
-</section>
-
-<main>
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>Plan Your Referral Network</h2>
-      <p>Enter the number of qualifying activated referrals at each level.</p>
-    </div>
-
-    <div class="calculator-layout">
-
-      <section class="calculator-card">
-        <h3>Your Referral Network</h3>
-
-        <div class="presets">
-          <button class="preset" type="button" data-preset="starter">Starter</button>
-          <button class="preset" type="button" data-preset="growing">Growing</button>
-          <button class="preset" type="button" data-preset="large">Large Network</button>
-        </div>
-
-        <div class="input-grid">
-
-          <div class="input-group">
-            <label for="levelA">Level A — Direct referrals</label>
-            <input id="levelA" type="number" min="0" step="1" value="5" inputmode="numeric">
-            <small>10 USDT per qualifying referral</small>
-          </div>
-
-          <div class="input-group">
-            <label for="levelB">Level B referrals</label>
-            <input id="levelB" type="number" min="0" step="1" value="25" inputmode="numeric">
-            <small>5 USDT per qualifying referral</small>
-          </div>
-
-          <div class="input-group">
-            <label for="levelC">Level C referrals</label>
-            <input id="levelC" type="number" min="0" step="1" value="125" inputmode="numeric">
-            <small>3 USDT per qualifying referral</small>
-          </div>
-
-          <div class="input-group">
-            <label for="levelD">Level D referrals</label>
-            <input id="levelD" type="number" min="0" step="1" value="625" inputmode="numeric">
-            <small>1 USDT per qualifying referral</small>
-          </div>
-
-          <div class="input-group">
-            <label for="levelE">Level E referrals</label>
-            <input id="levelE" type="number" min="0" step="1" value="3125" inputmode="numeric">
-            <small>1 USDT per qualifying referral</small>
-          </div>
+            <nav class="nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="referals.html">Referral System</a>
+                <a href="calculator.html" class="active">Calculator</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener">Channel</a>
+                <a href="https://web.gainwaveapp.com/auth/register?ref=GWADM" class="nav-cta">Create Account</a>
+                <a href="https://web.gainwaveapp.com/auth/login" class="login-link">Login</a>
+            </nav>
 
         </div>
+    </header>
 
-        <div class="buttons">
-          <button class="btn btn-primary" id="copyResults" type="button">Copy Estimate</button>
-          <button class="btn btn-secondary" id="resetCalculator" type="button">Reset Values</button>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">GAIN WAVE INCOME ESTIMATOR</div>
+            <h1>Referral Income Calculator</h1>
+            <p>
+                Explore how the Gain Wave five-level referral system works.
+                Enter hypothetical referral numbers and calculate potential
+                commissions based on the published commission rates.
+            </p>
         </div>
-      </section>
-
-      <section class="result-card" aria-live="polite">
-        <h3>Estimated Total Commission</h3>
-        <p class="subtitle">Based on your entered values</p>
-
-        <div class="total" id="estimatedEarnings">0.00 USDT</div>
-
-        <div class="breakdown">
-          <div class="level-result">
-            <span>Level A</span>
-            <strong id="levelAEarnings">0.00 USDT</strong>
-          </div>
-
-          <div class="level-result">
-            <span>Level B</span>
-            <strong id="levelBEarnings">0.00 USDT</strong>
-          </div>
-
-          <div class="level-result">
-            <span>Level C</span>
-            <strong id="levelCEarnings">0.00 USDT</strong>
-          </div>
-
-          <div class="level-result">
-            <span>Level D</span>
-            <strong id="levelDEarnings">0.00 USDT</strong>
-          </div>
-
-          <div class="level-result">
-            <span>Level E</span>
-            <strong id="levelEEarnings">0.00 USDT</strong>
-          </div>
-        </div>
-
-        <p class="result-note">
-          This is a hypothetical estimate, not guaranteed income.
-          Actual commissions depend on qualifying activity and platform rules.
-        </p>
-      </section>
-
-    </div>
-
-    <section class="structure">
-      <div class="section-heading">
-        <h2>Five-Level Commission Structure</h2>
-        <p>Commission rates used in this calculator.</p>
-      </div>
-
-      <div class="rates">
-
-        <div class="rate-card">
-          <div class="level">A</div>
-          <h4>Direct Referrals</h4>
-          <strong>10 USDT</strong>
-          <p>Per qualifying activation</p>
-        </div>
-
-        <div class="rate-card">
-          <div class="level">B</div>
-          <h4>Second Level</h4>
-          <strong>5 USDT</strong>
-          <p>Per qualifying activation</p>
-        </div>
-
-        <div class="rate-card">
-          <div class="level">C</div>
-          <h4>Third Level</h4>
-          <strong>3 USDT</strong>
-          <p>Per qualifying activation</p>
-        </div>
-
-        <div class="rate-card">
-          <div class="level">D</div>
-          <h4>Fourth Level</h4>
-          <strong>1 USDT</strong>
-          <p>Per qualifying activation</p>
-        </div>
-
-        <div class="rate-card">
-          <div class="level">E</div>
-          <h4>Fifth Level</h4>
-          <strong>1 USDT</strong>
-          <p>Per qualifying activation</p>
-        </div>
-
-      </div>
     </section>
 
-    <section class="notice">
-      <h3>Important Information</h3>
+    <!-- CALCULATOR -->
+    <section class="section">
+        <div class="container">
 
-      <p>
-        <strong>Account activation:</strong>
-        The stated Gain Wave App activation requirement is a one-time deposit
-        of 30 USDT. Activation is required before earning commissions.
-        Review the current platform terms before making a payment.
-      </p>
+            <div class="calculator-wrapper">
+                <div class="calculator-card">
 
-      <p>
-        <strong>Qualifying activity:</strong>
-        The calculator assumes that referrals meet the platform's activation
-        and eligibility requirements. Actual results may differ.
-      </p>
+                    <div class="calculator-top">
+                        <h2>Calculate Your Referral Income</h2>
+                        <span class="currency-label">CURRENCY: USDT</span>
+                    </div>
 
-      <p>
-        <strong>Withdrawals:</strong>
-        The stated withdrawal method is Binance. Check your account for
-        current withdrawal instructions and applicable fees.
-      </p>
+                    <p class="intro-text">
+                        Enter the number of qualifying activated referrals
+                        at each level. The calculator will automatically
+                        estimate the corresponding referral commissions.
+                    </p>
 
-      <p>
-        <strong>No guaranteed income:</strong>
-        This calculator is for illustration and planning only. It does not
-        promise earnings or guarantee that referrals will join or activate.
-      </p>
+                    <div class="level-list">
+
+                        <div class="level-row">
+                            <div class="level-info">
+                                <div class="level-letter">A</div>
+                                <div>
+                                    <strong>Level A</strong>
+                                    <small>Direct referrals</small>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="levelA">Number of referrals</label>
+                                <input type="number" id="levelA" min="0" step="1" value="5">
+                            </div>
+
+                            <div class="level-earning">
+                                <small>Commission: 10 USDT each</small>
+                                <strong id="earningA">50.00 USDT</strong>
+                            </div>
+                        </div>
+
+                        <div class="level-row">
+                            <div class="level-info">
+                                <div class="level-letter">B</div>
+                                <div>
+                                    <strong>Level B</strong>
+                                    <small>Second level</small>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="levelB">Number of referrals</label>
+                                <input type="number" id="levelB" min="0" step="1" value="10">
+                            </div>
+
+                            <div class="level-earning">
+                                <small>Commission: 5 USDT each</small>
+                                <strong id="earningB">50.00 USDT</strong>
+                            </div>
+                        </div>
+
+                        <div class="level-row">
+                            <div class="level-info">
+                                <div class="level-letter">C</div>
+                                <div>
+                                    <strong>Level C</strong>
+                                    <small>Third level</small>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="levelC">Number of referrals</label>
+                                <input type="number" id="levelC" min="0" step="1" value="20">
+                            </div>
+
+                            <div class="level-earning">
+                                <small>Commission: 3 USDT each</small>
+                                <strong id="earningC">60.00 USDT</strong>
+                            </div>
+                        </div>
+
+                        <div class="level-row">
+                            <div class="level-info">
+                                <div class="level-letter">D</div>
+                                <div>
+                                    <strong>Level D</strong>
+                                    <small>Fourth level</small>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="levelD">Number of referrals</label>
+                                <input type="number" id="levelD" min="0" step="1" value="30">
+                            </div>
+
+                            <div class="level-earning">
+                                <small>Commission: 1 USDT each</small>
+                                <strong id="earningD">30.00 USDT</strong>
+                            </div>
+                        </div>
+
+                        <div class="level-row">
+                            <div class="level-info">
+                                <div class="level-letter">E</div>
+                                <div>
+                                    <strong>Level E</strong>
+                                    <small>Fifth level</small>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="levelE">Number of referrals</label>
+                                <input type="number" id="levelE" min="0" step="1" value="40">
+                            </div>
+
+                            <div class="level-earning">
+                                <small>Commission: 1 USDT each</small>
+                                <strong id="earningE">40.00 USDT</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- PRESET EXAMPLES -->
+                    <div class="presets">
+                        <p>Try an example network:</p>
+
+                        <div class="preset-buttons">
+                            <button class="preset-btn" onclick="setPreset('starter')">
+                                Starter Network
+                            </button>
+
+                            <button class="preset-btn" onclick="setPreset('growing')">
+                                Growing Network
+                            </button>
+
+                            <button class="preset-btn" onclick="setPreset('large')">
+                                Large Network
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RESULTS -->
+                    <div class="results" aria-live="polite">
+                        <div class="results-title">Estimated Total Referral Commission</div>
+
+                        <div class="total-amount" id="totalEarnings">
+                            230.00 USDT
+                        </div>
+
+                        <div class="result-details">
+                            <div class="result-item">
+                                <span>Total qualifying referrals</span>
+                                <strong id="totalReferrals">105</strong>
+                            </div>
+
+                            <div class="result-item">
+                                <span>Average commission per referral</span>
+                                <strong id="averageEarning">2.19 USDT</strong>
+                            </div>
+                        </div>
+
+                        <p class="disclaimer-small">
+                            This is a hypothetical calculation based on the
+                            numbers you entered. It is not a promise or
+                            guarantee of income. Actual commissions depend
+                            on qualifying activities and the applicable
+                            Gain Wave terms.
+                        </p>
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="copyEstimate()">
+                            Copy Estimate
+                        </button>
+
+                        <button class="btn btn-outline" onclick="resetCalculator()">
+                            Reset Calculator
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
     </section>
 
+    <!-- COMMISSION STRUCTURE -->
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Five-Level Commission Structure</h2>
+                <p>Understand the commission amount assigned to each referral level.</p>
+            </div>
+
+            <div class="commission-grid">
+
+                <div class="commission-card">
+                    <div class="letter">A</div>
+                    <h3>Direct Referrals</h3>
+                    <strong>10 USDT</strong>
+                    <p>Per qualifying activation</p>
+                </div>
+
+                <div class="commission-card">
+                    <div class="letter">B</div>
+                    <h3>Level B</h3>
+                    <strong>5 USDT</strong>
+                    <p>Per qualifying activation</p>
+                </div>
+
+                <div class="commission-card">
+                    <div class="letter">C</div>
+                    <h3>Level C</h3>
+                    <strong>3 USDT</strong>
+                    <p>Per qualifying activation</p>
+                </div>
+
+                <div class="commission-card">
+                    <div class="letter">D</div>
+                    <h3>Level D</h3>
+                    <strong>1 USDT</strong>
+                    <p>Per qualifying activation</p>
+                </div>
+
+                <div class="commission-card">
+                    <div class="letter">E</div>
+                    <h3>Level E</h3>
+                    <strong>1 USDT</strong>
+                    <p>Per qualifying activation</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" style="background:#EBFEFE;">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>How Gain Wave Works</h2>
+                <p>Follow the steps to get started with the referral platform.</p>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Create an Account</h3>
+                    <p>Register on Gain Wave App and verify your email address.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Activate Your Account</h3>
+                    <p>Complete the required one-time account activation of 30 USDT.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Share Your Referral Link</h3>
+                    <p>Invite people and build your referral network through genuine referrals.</p>
+                </div>
+
+            </div>
+
+            <div class="info-box">
+                <h3>Important Information</h3>
+
+                <p>
+                    <strong>Account activation:</strong>
+                    A one-time activation payment of 30 USDT is required
+                    before becoming eligible to earn commissions.
+                </p>
+
+                <p>
+                    <strong>Qualifying activity:</strong>
+                    Referral commissions depend on qualifying team member
+                    activations and the platform's applicable rules.
+                </p>
+
+                <p>
+                    <strong>Withdrawals:</strong>
+                    Withdrawals are processed through Binance, subject
+                    to the platform's withdrawal requirements.
+                </p>
+
+                <p>
+                    <strong>Income disclaimer:</strong>
+                    Referral income is not guaranteed. Your actual results
+                    depend on qualifying referrals, their activations,
+                    and applicable platform terms.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
     <section class="cta">
-      <h2>Build Your Team. Grow Together.</h2>
-      <p>
-        Discover the Gain Wave referral system and review the platform
-        requirements before joining.
-      </p>
+        <div class="container">
+            <h2>Ready to Explore Gain Wave?</h2>
 
-      <a class="btn btn-primary"
-         href="https://web.gainwaveapp.com/auth/register?ref=GWADM"
-         target="_blank" rel="noopener noreferrer">
-        Create Your Account
-      </a>
+            <p>
+                Create your account, learn how the referral system works,
+                and start building your network.
+            </p>
 
-      <a class="btn btn-secondary" href="referals.html">
-        View Referral System
-      </a>
+            <a href="https://web.gainwaveapp.com/auth/register?ref=GWADM">
+                Create Your Account
+            </a>
+        </div>
     </section>
 
-  </div>
-</main>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
 
-<footer>
-  <div class="container footer-grid">
+            <div class="footer-grid">
 
-    <div>
-      <h3>Gain Wave App</h3>
-      <p>Earn Through Referrals</p>
-      <p>Build your team, work with your team, and grow together.</p>
-    </div>
+                <div>
+                    <h3>GAIN WAVE APP</h3>
 
-    <div>
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="referals.html">Referral System</a></li>
-        <li><a href="calculator.html">Calculator</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="disclaimer.html">Disclaimer</a></li>
-      </ul>
-    </div>
+                    <p>
+                        Gain Wave App is a referral-based online platform
+                        designed to help members build networks and
+                        participate in a five-level referral commission
+                        system.
+                    </p>
 
-    <div>
-      <h3>Connect With Us</h3>
-      <p><a href="https://www.youtube.com/@GainWaveApp" target="_blank" rel="noopener noreferrer">YouTube</a></p>
-      <p><a href="https://www.instagram.com/gain.wave_app/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
-      <p><a href="https://x.com/Gain_Wave" target="_blank" rel="noopener noreferrer">X / Twitter</a></p>
-      <p><a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a></p>
-      <p><a href="mailto:support@gainwaveapp.com">support@gainwaveapp.com</a></p>
-    </div>
+                    <p style="margin-top:12px;">
+                        <strong>Earn Through Referrals.</strong>
+                    </p>
+                </div>
 
-  </div>
+                <div>
+                    <h3>Quick Links</h3>
 
-  <div class="copyright">
-    © <span id="currentYear">2026</span> Gain Wave App. All rights reserved.
-  </div>
-</footer>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="referals.html">Referral System</a>
+                        <a href="calculator.html">Calculator</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
 
-<script>
-(() => {
-  // Mobile navigation
-  const menuButton = document.getElementById('menuToggle');
-  const mainNav = document.getElementById('mainNav');
+                <div>
+                    <h3>Connect With Us</h3>
 
-  function closeMenu() {
-    mainNav.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Open navigation');
-    menuButton.textContent = '☰';
-  }
+                    <div class="footer-links">
+                        <a href="https://www.youtube.com/@GainWaveApp" target="_blank" rel="noopener">YouTube</a>
+                        <a href="https://www.instagram.com/gain.wave_app/" target="_blank" rel="noopener">Instagram</a>
+                        <a href="https://x.com/Gain_Wave" target="_blank" rel="noopener">X / Twitter</a>
+                        <a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener">WhatsApp Channel</a>
+                        <a href="mailto:support@gainwaveapp.com">support@gainwaveapp.com</a>
+                    </div>
+                </div>
 
-  menuButton.addEventListener('click', () => {
-    const open = mainNav.classList.toggle('open');
+            </div>
 
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute(
-      'aria-label',
-      open ? 'Close navigation' : 'Open navigation'
-    );
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="currentYear"></span> Gain Wave App.
+                    All Rights Reserved.
+                </p>
+            </div>
 
-    menuButton.textContent = open ? '×' : '☰';
-  });
+        </div>
+    </footer>
 
-  mainNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
+    <!-- JAVASCRIPT -->
+    <script>
+        // MOBILE NAVIGATION
 
-  document.addEventListener('click', event => {
-    if (
-      !mainNav.contains(event.target) &&
-      !menuButton.contains(event.target)
-    ) {
-      closeMenu();
-    }
-  });
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
 
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
-  });
+        menuToggle.addEventListener("click", function () {
+            const isOpen = mainNav.classList.toggle("open");
 
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) closeMenu();
-  });
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+        });
 
-  // Calculator commission rates
-  const rates = {
-    A: 10,
-    B: 5,
-    C: 3,
-    D: 1,
-    E: 1
-  };
+        // Close menu after selecting a link
 
-  const fields = {
-    A: document.getElementById('levelA'),
-    B: document.getElementById('levelB'),
-    C: document.getElementById('levelC'),
-    D: document.getElementById('levelD'),
-    E: document.getElementById('levelE')
-  };
+        mainNav.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                mainNav.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.innerHTML = "☰";
+            });
+        });
 
-  const outputs = {
-    A: document.getElementById('levelAEarnings'),
-    B: document.getElementById('levelBEarnings'),
-    C: document.getElementById('levelCEarnings'),
-    D: document.getElementById('levelDEarnings'),
-    E: document.getElementById('levelEEarnings')
-  };
+        // Close menu when clicking outside
 
-  const totalOutput = document.getElementById('estimatedEarnings');
+        document.addEventListener("click", function (event) {
+            if (
+                !mainNav.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                mainNav.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.innerHTML = "☰";
+            }
+        });
 
-  function getCount(input) {
-    const value = Number(input.value);
+        // Close menu with Escape key
 
-    if (!Number.isFinite(value) || value < 0) return 0;
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                mainNav.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.innerHTML = "☰";
+            }
+        });
 
-    return Math.floor(value);
-  }
+        // Close menu when resizing to desktop
 
-  function format(value) {
-    return new Intl.NumberFormat('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    }).format(value) + ' USDT';
-  }
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 950) {
+                mainNav.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.innerHTML = "☰";
+            }
+        });
 
-  function calculate() {
-    let total = 0;
 
-    Object.keys(rates).forEach(level => {
-      const earning = getCount(fields[level]) * rates[level];
+        // REFERRAL CALCULATOR
 
-      outputs[level].textContent = format(earning);
-      total += earning;
-    });
+        const rates = {
+            A: 10,
+            B: 5,
+            C: 3,
+            D: 1,
+            E: 1
+        };
 
-    totalOutput.textContent = format(total);
+        const levels = ["A", "B", "C", "D", "E"];
 
-    return total;
-  }
+        function getInputValue(level) {
+            const input = document.getElementById("level" + level);
+            const value = Number(input.value);
 
-  Object.values(fields).forEach(input => {
-    input.addEventListener('input', () => {
-      document.querySelectorAll('.preset').forEach(button => {
-        button.classList.remove('active');
-      });
+            if (!Number.isFinite(value) || value < 0) {
+                return 0;
+            }
 
-      calculate();
-    });
-  });
+            return Math.floor(value);
+        }
 
-  // Example network presets
-  const presets = {
-    starter: {
-      A: 3, B: 9, C: 27, D: 81, E: 243
-    },
-    growing: {
-      A: 10, B: 50, C: 250, D: 1250, E: 6250
-    },
-    large: {
-      A: 25, B: 125, C: 625, D: 3125, E: 15625
-    }
-  };
+        function formatUSDT(value) {
+            return value.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + " USDT";
+        }
 
-  document.querySelectorAll('.preset').forEach(button => {
-    button.addEventListener('click', () => {
-      const values = presets[button.dataset.preset];
+        function calculateIncome() {
+            let totalEarnings = 0;
+            let totalReferrals = 0;
 
-      Object.keys(fields).forEach(level => {
-        fields[level].value = values[level];
-      });
+            levels.forEach(function (level) {
+                const referrals = getInputValue(level);
+                const commission = referrals * rates[level];
 
-      document.querySelectorAll('.preset').forEach(item => {
-        item.classList.toggle('active', item === button);
-      });
+                totalReferrals += referrals;
+                totalEarnings += commission;
 
-      calculate();
-    });
-  });
+                document.getElementById("earning" + level).textContent =
+                    formatUSDT(commission);
+            });
 
-  // Reset
-  document.getElementById('resetCalculator')
-    .addEventListener('click', () => {
-      const defaults = {
-        A: 5,
-        B: 25,
-        C: 125,
-        D: 625,
-        E: 3125
-      };
+            const average = totalReferrals > 0
+                ? totalEarnings / totalReferrals
+                : 0;
 
-      Object.keys(fields).forEach(level => {
-        fields[level].value = defaults[level];
-      });
+            document.getElementById("totalEarnings").textContent =
+                formatUSDT(totalEarnings);
 
-      document.querySelectorAll('.preset').forEach(button => {
-        button.classList.remove('active');
-      });
+            document.getElementById("totalReferrals").textContent =
+                totalReferrals.toLocaleString("en-US");
 
-      calculate();
-    });
+            document.getElementById("averageEarning").textContent =
+                formatUSDT(average);
+        }
 
-  // Copy results
-  document.getElementById('copyResults')
-    .addEventListener('click', async event => {
-      const total = calculate();
+        // Update calculations whenever an input changes
 
-      const lines = [
-        'Gain Wave App - Estimated Referral Commission',
-        ''
-      ];
+        levels.forEach(function (level) {
+            const input = document.getElementById("level" + level);
 
-      Object.keys(fields).forEach(level => {
-        lines.push(
-          `Level ${level}: ${getCount(fields[level])} referrals x ${rates[level]} USDT = ${outputs[level].textContent}`
-        );
-      });
+            input.addEventListener("input", calculateIncome);
 
-      lines.push(
-        '',
-        `Estimated total: ${format(total)}`,
-        'This is a hypothetical estimate, not guaranteed income.',
-        window.location.href
-      );
+            input.addEventListener("change", function () {
+                input.value = getInputValue(level);
+                calculateIncome();
+            });
+        });
 
-      const button = event.currentTarget;
+        // Example network presets
 
-      try {
-        await navigator.clipboard.writeText(lines.join('\n'));
-        button.textContent = 'Copied!';
-      } catch (error) {
-        button.textContent = 'Copy unavailable';
-      }
+        function setPreset(type) {
+            const examples = {
+                starter: {
+                    A: 5,
+                    B: 10,
+                    C: 20,
+                    D: 30,
+                    E: 40
+                },
 
-      setTimeout(() => {
-        button.textContent = 'Copy Estimate';
-      }, 1800);
-    });
+                growing: {
+                    A: 10,
+                    B: 50,
+                    C: 100,
+                    D: 200,
+                    E: 300
+                },
 
-  document.getElementById('currentYear').textContent =
-    new Date().getFullYear();
+                large: {
+                    A: 25,
+                    B: 125,
+                    C: 625,
+                    D: 3125,
+                    E: 15625
+                }
+            };
 
-  calculate();
-})();
-</script>
+            levels.forEach(function (level) {
+                document.getElementById("level" + level).value =
+                    examples[type][level];
+            });
+
+            calculateIncome();
+        }
+
+        // Reset calculator
+
+        function resetCalculator() {
+            levels.forEach(function (level) {
+                document.getElementById("level" + level).value = 0;
+            });
+
+            calculateIncome();
+        }
+
+        // Copy calculation results
+
+        function copyEstimate() {
+            let totalEarnings = 0;
+            let totalReferrals = 0;
+
+            let message = "GAIN WAVE APP - REFERRAL INCOME ESTIMATE\n\n";
+
+            levels.forEach(function (level) {
+                const referrals = getInputValue(level);
+                const commission = referrals * rates[level];
+
+                totalReferrals += referrals;
+                totalEarnings += commission;
+
+                message +=
+                    "Level " + level +
+                    ": " + referrals +
+                    " referrals × " + rates[level] +
+                    " USDT = " + formatUSDT(commission) + "\n";
+            });
+
+            message += "\nTotal referrals: " + totalReferrals;
+            message += "\nEstimated total commission: " + formatUSDT(totalEarnings);
+            message += "\n\nThis is a hypothetical estimate, not guaranteed income.";
+            message += "\nWebsite: https://gainwaveapp.com/";
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(message)
+                    .then(function () {
+                        alert("Your estimate has been copied!");
+                    })
+                    .catch(function () {
+                        fallbackCopy(message);
+                    });
+            } else {
+                fallbackCopy(message);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement("textarea");
+
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand("copy");
+                alert("Your estimate has been copied!");
+            } catch (error) {
+                alert("Unable to copy automatically. Please select and copy the estimate.");
+            }
+
+            document.body.removeChild(textarea);
+        }
+
+        // Automatically update copyright year
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        // Initial calculation
+
+        calculateIncome();
+    </script>
 
 </body>
 </html>
