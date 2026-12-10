@@ -1,1112 +1,359 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="google-site-verification" content="uP0OG2F8DgKw16-Bw2hdFiG_H06ZFGoR0_B4iEGtric" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    
-    <title>Referral System | Gain Wave App</title>
-    <meta name="description" content="Learn how Gain Wave App referral system works and earn up to 20 USDT from one referral chain.">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Google Ads -->
-    <meta name="google-adsense-account" content="ca-pub-8388202384591110">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
-    
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        /* Page-specific styles for referals.html */
-        .hero {
-            background: linear-gradient(rgba(30, 60, 114, 0.9), rgba(30, 60, 114, 0.9)), url('https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead') center/cover no-repeat;
-        }
-        
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 40px;
-        }
-        
-        .step-card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            border-top: 5px solid #008080;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        
-        .step-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-        }
-        
-        .step-card i {
-            font-size: 48px;
-            color: #008080;
-            margin-bottom: 20px;
-        }
-        
-        .step-card h3 {
-            color: #1e3c72;
-            margin-bottom: 15px;
-            font-size: 1.3rem;
-        }
-        
-        .step-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-        
-        .activation-highlight {
-            background: linear-gradient(135deg, #FFD700 0%, #ffae00 100%);
-            border-left: 6px solid #008080;
-            padding: 30px;
-            margin: 40px 0;
-            border-radius: 12px;
-            position: relative;
-            overflow: hidden;
-            color: #000;
-        }
-        
-        .calculator {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            margin-top: 60px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-        }
-        
-        .calculator h3 {
-            color: #1e3c72;
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 1.8rem;
-        }
-        
-        .calc-inputs {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .calc-input {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .calc-input label {
-            color: #666;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-        
-        .calc-input input {
-            width: 100%;
-            max-width: 150px;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #008080;
-        }
-        
-        .calc-input input:focus {
-            outline: none;
-            border-color: #008080;
-        }
-        
-        .calc-result {
-            text-align: center;
-            padding: 30px;
-            background: linear-gradient(to right, #008080, #20b2aa);
-            color: white;
-            border-radius: 10px;
-            margin-top: 30px;
-        }
-        
-        .calc-result .amount {
-            font-size: 3rem;
-            font-weight: 800;
-            color: #FFD700;
-            margin: 10px 0;
-        }
-        
-        /* Updated FAQ Styles - Fixed expand/collapse */
-        .faq-container {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            margin-top: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        }
-        
-        .faq-item {
-            margin-bottom: 15px;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            overflow: hidden;
-            border: 1px solid #e8f4f4;
-        }
-        
-        .faq-item:last-child {
-            margin-bottom: 0;
-        }
-        
-        .faq-question {
-            color: #1e3c72 !important;
-            font-size: 1.1rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 20px;
-            background: rgba(0, 128, 128, 0.05);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            user-select: none;
-        }
-        
-        .faq-question:hover {
-            background: rgba(0, 128, 128, 0.1);
-        }
-        
-        .faq-question i:first-child {
-            margin-right: 12px;
-            color: #008080;
-            font-size: 1.2rem;
-        }
-        
-        .faq-question .toggle-icon {
-            font-size: 1rem;
-            color: #008080;
-            transition: transform 0.3s ease;
-        }
-        
-        .faq-item.active .faq-question .toggle-icon {
-            transform: rotate(180deg);
-        }
-        
-        .faq-answer {
-            color: #333 !important;
-            line-height: 1.7;
-            padding: 0 20px;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.4s ease;
-            font-size: 1rem;
-            background: #f9f9f9;
-        }
-        
-        .faq-item.active .faq-answer {
-            max-height: 500px;
-            padding: 20px;
-            border-top: 1px solid #e8f4f4;
-        }
-        
-        .faq-answer strong {
-            color: #008080;
-            display: inline-block;
-            margin-bottom: 8px;
-        }
-        
-        .preset-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin: 20px 0;
-        }
-        
-        .preset-btn {
-            background: #008080;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .preset-btn:hover {
-            background: #20b2aa;
-            transform: translateY(-2px);
-        }
-        
-        /* Mobile Responsive Styles */
-        @media (max-width: 992px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            
-            .section-title h2 {
-                font-size: 1.8rem;
-            }
-            
-            .calculator {
-                padding: 30px;
-            }
-            
-            .faq-container {
-                padding: 30px;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .hero {
-                padding: 60px 20px;
-            }
-            
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-            
-            .section-title h2 {
-                font-size: 1.5rem;
-            }
-            
-            .level-circle {
-                width: 60px;
-                height: 60px;
-                font-size: 1rem;
-            }
-            
-            .level-circle span {
-                font-size: 0.7rem;
-            }
-            
-            .referral-table {
-                margin: 20px -20px;
-                border-radius: 0;
-            }
-            
-            .referral-table table {
-                display: block;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-            
-            .referral-table th,
-            .referral-table td {
-                padding: 12px 8px;
-                font-size: 0.9rem;
-                white-space: nowrap;
-            }
-            
-            .steps-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            .step-card {
-                padding: 25px 20px;
-            }
-            
-            .calculator {
-                padding: 20px;
-                margin-top: 40px;
-            }
-            
-            .calc-inputs {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
-            }
-            
-            .calc-input input {
-                max-width: 100%;
-                padding: 10px;
-                font-size: 1rem;
-            }
-            
-            .calc-result {
-                padding: 20px;
-            }
-            
-            .calc-result .amount {
-                font-size: 2rem;
-            }
-            
-            .faq-container {
-                padding: 20px;
-                margin-top: 20px;
-            }
-            
-            .faq-question {
-                font-size: 1rem;
-                padding: 15px;
-            }
-            
-            .faq-answer {
-                font-size: 0.95rem;
-                padding: 0 15px;
-            }
-            
-            .faq-item.active .faq-answer {
-                padding: 15px;
-            }
-            
-            .activation-highlight {
-                padding: 25px 20px;
-                margin: 30px 0;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 15px;
-            }
-            
-            .hero {
-                padding: 50px 15px;
-            }
-            
-            .hero h1 {
-                font-size: 1.5rem;
-            }
-            
-            .section-title h2 {
-                font-size: 1.3rem;
-            }
-            
-            .referral-flow {
-                gap: 10px;
-                margin: 30px 0;
-            }
-            
-            .level-circle {
-                width: 50px;
-                height: 50px;
-                font-size: 0.9rem;
-            }
-            
-            .level-circle span {
-                font-size: 0.6rem;
-            }
-            
-            .calc-inputs {
-                grid-template-columns: 1fr;
-            }
-            
-            .faq-question {
-                font-size: 0.95rem;
-                padding: 12px;
-            }
-            
-            .faq-answer {
-                font-size: 0.9rem;
-                padding: 0 12px;
-            }
-            
-            .faq-item.active .faq-answer {
-                padding: 12px;
-            }
-        }
-        
-        @media (max-width: 360px) {
-            .hero h1 {
-                font-size: 1.3rem;
-            }
-            
-            .hero p {
-                font-size: 0.9rem;
-            }
-            
-            .level-circle {
-                width: 45px;
-                height: 45px;
-                font-size: 0.8rem;
-            }
-            
-            .step-card h3 {
-                font-size: 1.1rem;
-            }
-            
-            .step-card p {
-                font-size: 0.9rem;
-            }
-        }
-        
-        /* Touch device improvements */
-        @media (hover: none) {
-            .level-circle:hover {
-                transform: none;
-            }
-            
-            .step-card:hover {
-                transform: none;
-            }
-            
-            .faq-question:hover {
-                background: rgba(0, 128, 128, 0.05);
-            }
-            
-            .preset-btn:hover {
-                transform: none;
-            }
-            
-            /* Add active states for touch devices */
-            .level-circle:active {
-                transform: scale(1.1);
-            }
-            
-            .step-card:active {
-                transform: translateY(-5px);
-            }
-            
-            .faq-question:active {
-                background: rgba(0, 128, 128, 0.1);
-            }
-        }
-        
-        /* Prevent text size adjustment on mobile */
-        html {
-            -webkit-text-size-adjust: 100%;
-            text-size-adjust: 100%;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="uP0OG2F8DgKw16-Bw2hdFiG_H06ZFGoR0_B4iEGtric">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gain Wave App Referral Program | 5-Level Commission Structure</title>
+  <meta name="description" content="Explore the Gain Wave App 5-level referral program, commission rates, account activation requirements, and how qualifying referral rewards work.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#008080">
+  <link rel="canonical" href="https://gainwaveapp.com/referals.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gain Wave App">
+  <meta property="og:title" content="Gain Wave App Referral Program | 5-Level Commission Structure">
+  <meta property="og:description" content="Understand the five referral levels, potential commissions, activation requirement, and referral process on Gain Wave App.">
+  <meta property="og:url" content="https://gainwaveapp.com/referals.html">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gain Wave App Referral Program">
+  <meta name="twitter:description" content="Learn how the five-level Gain Wave App referral program works.">
+
+  <meta name="google-adsense-account" content="ca-pub-8388202384591110">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Gain Wave App Referral Program",
+    "url": "https://gainwaveapp.com/referals.html",
+    "description": "Information about the Gain Wave App five-level referral program, commission rates and account activation."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gainwaveapp.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Referral System", "item": "https://gainwaveapp.com/referals.html"}
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --teal:#008080; --teal-light:#20b2aa; --gold:#FFD700; --navy:#1e3c72; --ink:#263746; --muted:#5d6872; }
+    html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { margin:0; color:var(--ink); }
+    .hero { background:linear-gradient(rgba(30,60,114,.92),rgba(30,60,114,.92)),url('https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead') center/cover no-repeat; }
+    .hero-content { text-align:center; }
+    .hero h1 { margin-bottom:12px; }
+    .referral-section { padding:60px 0; }
+    .section-title { text-align:center; margin-bottom:28px; }
+    .section-title h2 { color:var(--navy); }
+    .section-title p { color:var(--muted); line-height:1.7; }
+    .referral-flow { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:18px; margin:35px 0; }
+    .level-circle { width:76px; height:76px; border-radius:50%; background:var(--teal); color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; font-weight:800; font-size:1.2rem; box-shadow:0 7px 18px rgba(0,128,128,.2); }
+    .level-circle span { color:var(--gold); font-size:.78rem; margin-top:3px; }
+    .referral-table { overflow-x:auto; border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,.08); margin:25px 0; background:#fff; }
+    .referral-table table { width:100%; border-collapse:collapse; min-width:520px; }
+    .referral-table th { padding:20px 16px; color:#fff; background:linear-gradient(90deg,var(--teal),var(--teal-light)); border-bottom:4px solid var(--gold); text-align:center; }
+    .referral-table td { padding:20px 16px; text-align:center; border-bottom:1px solid #edf0ed; }
+    .referral-table tr:last-child td { border-bottom:0; }
+    .referral-table td:first-child { font-weight:800; color:var(--navy); background:rgba(255,215,0,.06); }
+    .referral-table td:nth-child(2) { color:#2a5298; font-weight:600; }
+    .referral-table td:last-child { color:var(--teal); font-weight:800; background:rgba(0,128,128,.05); }
+    .total-panel { text-align:center; margin:35px 0; padding:28px; border-radius:14px; background:linear-gradient(135deg,#1e3c72,#315b91); color:#fff; }
+    .total-panel h3 { color:var(--gold); margin-top:0; }
+    .total-panel .total { color:var(--gold); font-size:2.5rem; font-weight:800; display:block; margin:8px 0; }
+    .note { max-width:850px; margin:18px auto 0; color:#eef5f5; font-size:.92rem; line-height:1.6; }
+    .steps-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; margin:30px 0; }
+    .step-card { background:#fff; padding:28px 24px; border-radius:12px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.08); border-top:5px solid var(--teal); }
+    .step-card i { font-size:40px; color:var(--teal); margin-bottom:15px; }
+    .step-card h3 { color:var(--navy); }
+    .step-card p { color:var(--muted); line-height:1.65; }
+    .activation-highlight { background:linear-gradient(135deg,#fff0a8,#ffca42); border-left:6px solid var(--teal); padding:28px; margin:40px 0; border-radius:12px; color:#202020; }
+    .activation-highlight h2,.activation-highlight h3 { color:#202020; }
+    .activation-amount { display:inline-block; background:var(--teal); color:white; padding:12px 26px; border-radius:28px; font-size:1.7rem; font-weight:800; margin:8px 0 18px; }
+    .activation-highlight li { margin:8px 0; line-height:1.5; }
+    .cta { text-align:center; padding:35px 20px; border-radius:14px; background:#f2f8f8; margin:45px 0; }
+    .cta h2 { color:var(--navy); }
+    .cta p { max-width:700px; margin:0 auto 22px; line-height:1.7; }
+    .cta-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; }
+    .cta-button { display:inline-flex; align-items:center; gap:9px; padding:14px 25px; border-radius:30px; background:var(--teal); color:#fff; text-decoration:none; font-weight:800; }
+    .cta-button.secondary { background:transparent; color:var(--teal); border:2px solid var(--teal); }
+    .faq-section { max-width:900px; margin:45px auto; }
+    .faq-section h2 { text-align:center; color:var(--navy); margin-bottom:25px; }
+    .faq-item { background:#fff; border:1px solid #e2eded; border-radius:9px; margin-bottom:12px; overflow:hidden; box-shadow:0 3px 12px rgba(0,0,0,.04); }
+    .faq-question { width:100%; border:0; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; gap:15px; background:#f4f9f9; color:var(--navy); font:inherit; font-weight:700; text-align:left; cursor:pointer; }
+    .faq-question:hover,.faq-question[aria-expanded="true"] { background:#e8f4f4; }
+    .faq-question .question-label { display:flex; align-items:center; gap:10px; }
+    .faq-question i { color:var(--teal); }
+    .faq-answer { padding:0 20px; line-height:1.7; color:#34495e; }
+    .faq-answer[hidden] { display:none; }
+    .faq-answer p { margin:16px 0; }
+    .faq-answer ul { padding-left:22px; }
+    .faq-answer li { margin:7px 0; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .disclosure { background:#f7f8f8; border:1px solid #e4e8e8; border-radius:10px; padding:18px; font-size:.92rem; line-height:1.65; color:#4e5962; }
+    @media(max-width:768px) {
+      .referral-section { padding:40px 0; }
+      .hero { padding:55px 18px; }
+      .hero h1 { font-size:1.8rem; }
+      .level-circle { width:62px; height:62px; font-size:1rem; }
+      .level-circle span { font-size:.68rem; }
+      .referral-table th,.referral-table td { padding:14px 10px; font-size:.92rem; }
+      .activation-highlight { padding:22px 18px; }
+      .total-panel .total { font-size:2rem; }
+    }
+    @media(max-width:420px) {
+      .hero h1 { font-size:1.5rem; }
+      .referral-flow { gap:10px; }
+      .level-circle { width:53px; height:53px; font-size:.9rem; }
+      .level-circle span { font-size:.62rem; }
+      .cta-button { width:100%; justify-content:center; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition:none !important; animation:none !important; }
+    }
+  </style>
 </head>
+
 <body>
-    <!-- Loading Spinner -->
-    <div id="loading-spinner">
-        <div class="spinner"></div>
+  <div id="loading-spinner" aria-label="Loading"><div class="spinner"></div></div>
+
+  <header>
+    <div class="container header-content">
+      <a class="logo" href="index.html" aria-label="Gain Wave App home">Gain Wave App</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="referals.html" aria-current="page">Referral System</a></li>
+          <li><a href="calculator.html">Calculator</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener noreferrer">Channel</a></li>
+        </ul>
+      </nav>
     </div>
-    
-    <!-- Header -->
-    <header>
-        <div class="container header-content">
-            <div class="logo">Gain Wave App</div>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
-            </button>
-            <nav>
-                <ul id="navMenu">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact Us</a></li>
-                    <li><a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener">Channel</a></li>
+  </header>
 
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
+  <main>
     <section class="hero">
-        <div class="container hero-content">
-            <h1>Referral System</h1>
-            <p>Maximize your earnings with our 5-level referral program</p>
-        </div>
+      <div class="container hero-content">
+        <h1>Gain Wave App Referral Program</h1>
+        <p>Understand how the five-level referral structure works and how qualifying commissions are calculated.</p>
+      </div>
     </section>
 
-    <!-- Referral System Section -->
-    <section class="referral">
-        <div class="container">
-            <div class="section-title">
-                <h2><i class="fas fa-money-bill-wave" style="margin-right: 10px;"></i>Referral Income System</h2>
-                <p>Earn up to <strong style="color: #FFD700; font-size: 24px;">20 USDT</strong> from one complete referral chain</p>
-            </div>
-
-            <!-- Visual Referral Flow -->
-            <div class="referral-flow">
-                <div class="level-circle">
-                    A<br><span>10 USDT</span>
-                </div>
-                <div class="level-circle">
-                    B<br><span>5 USDT</span>
-                </div>
-                <div class="level-circle">
-                    C<br><span>3 USDT</span>
-                </div>
-                <div class="level-circle">
-                    D<br><span>1 USDT</span>
-                </div>
-                <div class="level-circle">
-                    E<br><span>1 USDT</span>
-                </div>
-            </div>
-
-            <!-- Referral Table -->
-            <div class="referral-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Level</th>
-                            <th>Referral Type</th>
-                            <th>Earnings</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="font-weight: 700; color: #1e3c72; background: rgba(255, 215, 0, 0.05);">A</td>
-                            <td style="color: #2a5298; font-weight: 600;">Direct Referrals</td>
-                            <td style="color: #008080; font-weight: 700; background: rgba(0, 128, 128, 0.05);">10 USDT</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700; color: #1e3c72; background: rgba(255, 215, 0, 0.05);">B</td>
-                            <td style="color: #2a5298; font-weight: 600;">Invited by Level A</td>
-                            <td style="color: #008080; font-weight: 700; background: rgba(0, 128, 128, 0.05);">5 USDT</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700; color: #1e3c72; background: rgba(255, 215, 0, 0.05);">C</td>
-                            <td style="color: #2a5298; font-weight: 600;">Invited by Level B</td>
-                            <td style="color: #008080; font-weight: 700; background: rgba(0, 128, 128, 0.05);">3 USDT</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700; color: #1e3c72; background: rgba(255, 215, 0, 0.05);">D</td>
-                            <td style="color: #2a5298; font-weight: 600;">Invited by Level C</td>
-                            <td style="color: #008080; font-weight: 700; background: rgba(0, 128, 128, 0.05);">1 USDT</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700; color: #1e3c72; background: rgba(255, 215, 0, 0.05);">E</td>
-                            <td style="color: #2a5298; font-weight: 600;">Invited by Level D</td>
-                            <td style="color: #008080; font-weight: 700; background: rgba(0, 128, 128, 0.05);">1 USDT</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            
-            <!-- Total Earnings Summary -->
-            <div style="text-align: center; margin: 40px 0; padding: 25px; background: rgba(255, 255, 255, 0.15); border-radius: 12px; border: 2px solid rgba(255, 215, 0, 0.3);">
-                <h3 style="color: #FFD700; margin-bottom: 15px; font-size: 22px;">
-                    <i class="fas fa-chart-line"></i> Total Potential Earnings
-                </h3>
-                <p style="font-size: 20px; color: white; margin: 15px 0;">
-                    <strong style="font-size: 32px; color: #FFD700;">20 USDT</strong><br>
-                    <span style="font-size: 16px; color: rgba(255, 255, 255, 0.9);">per complete referral chain</span>
-                </p>
-                <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
-                    <div style="background: rgba(255, 215, 0, 0.2); padding: 10px 20px; border-radius: 20px; color: white; font-size: 14px;">
-                        <i class="fas fa-users"></i> 5 Levels Deep
-                    </div>
-                    <div style="background: rgba(255, 215, 0, 0.2); padding: 10px 20px; border-radius: 20px; color: white; font-size: 14px;">
-                        <i class="fas fa-infinity"></i> Unlimited Referrals
-                    </div>
-                    <div style="background: rgba(255, 215, 0, 0.2); padding: 10px 20px; border-radius: 20px; color: white; font-size: 14px;">
-                        <i class="fas fa-bolt"></i> Instant Earnings
-                    </div>
-                </div>
-            </div>
-            
-            <!-- How It Works Section -->
-            <div class="section-title" style="margin-top: 60px;">
-                <h2>How It Works</h2>
-                <p>Simple steps to maximize your earnings</p>
-            </div>
-            
-            <div class="steps-grid">
-                <div class="step-card">
-                    <i class="fas fa-user-plus"></i>
-                    <h3>Step 1: Share Your Link</h3>
-                    <p>Share your unique referral link with friends, family, or on social media</p>
-                </div>
-                
-                <div class="step-card">
-                    <i class="fas fa-network-wired"></i>
-                    <h3>Step 2: Build Your Network</h3>
-                    <p>Each person you refer can also refer others, creating multiple levels</p>
-                </div>
-                
-                <div class="step-card">
-                    <i class="fas fa-money-bill-wave"></i>
-                    <h3>Step 3: Earn Continuously</h3>
-                    <p>Earn commissions from all 5 levels of your growing referral network</p>
-                </div>
-            </div>
-            
-            <!-- Account Activation Highlight -->
-            <div class="activation-highlight">
-                <h4 style="color: #000; margin-bottom: 15px; font-size: 1.5rem;">
-                    <i class="fas fa-key" style="color: #008080; margin-right: 10px;"></i> 
-                    Account Activation Required
-                </h4>
-                
-                <p style="color: #333; margin-bottom: 20px; font-size: 1.1rem; line-height: 1.6;">
-                    To unlock the full earning potential and start earning from referrals, 
-                    you need to activate your account first.
-                </p>
-                
-                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;">
-                    <div style="
-                        background: #008080;
-                        color: white;
-                        padding: 12px 30px;
-                        border-radius: 30px;
-                        font-weight: 800;
-                        font-size: 1.8rem;
-                        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-                        border: 3px solid white;
-                    ">
-                        30 USDT
-                    </div>
-                    <div style="flex: 1; min-width: 200px;">
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                            <i class="fas fa-check-circle" style="color: #008080;"></i>
-                            <span style="color: #333; font-weight: 600;">One-time payment</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <i class="fas fa-check-circle" style="color: #008080;"></i>
-                            <span style="color: #333; font-weight: 600;">Full access to all features</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div style="background: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 10px; margin-top: 20px; border: 2px dashed #008080;">
-                    <h5 style="color: #1e3c72; margin-bottom: 10px;">
-                        <i class="fas fa-info-circle" style="color: #008080; margin-right: 10px;"></i>
-                        How to Activate:
-                    </h5>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 30px; height: 30px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">1</div>
-                            <span style="color: #333;">Deposit 30 USDT to your account</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 30px; height: 30px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">2</div>
-                            <span style="color: #333;">Subscribe to the App</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 30px; height: 30px; background: #008080; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">3</div>
-                            <span style="color: #333;">Start earning from referrals</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div style="text-align: center; margin-top: 25px;">
-                    <a href="https://web.gainwaveapp.com/auth/register?ref=WPM8R" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       style="background: #008080; color: white; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease;">
-                        <i class="fas fa-rocket"></i>
-                        Activate Your Account Now
-                    </a>
-                    <p style="color: #333; margin-top: 15px; font-size: 0.9rem;">
-                        <i class="fas fa-lock"></i> Secure payment • Instant activation • 24/7 Support
-                    </p>
-                </div>
-            </div>
-            
-            
-            
-           <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Referrals - FAQ</title>
-    <style>
-        /* FAQ Section Styles */
-        .faq-section {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        .faq-title {
-            text-align: center;
-            font-size: 28px;
-            color: #2c3e50;
-            margin-bottom: 40px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #3498db;
-        }
-        
-        .faq-item {
-            background: #fff;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            overflow: hidden;
-            border: 1px solid #e1e8ed;
-        }
-        
-        .faq-question {
-            padding: 18px 20px;
-            cursor: pointer;
-            font-weight: 600;
-            color: #2c3e50;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            background: #f8f9fa;
-        }
-        
-        .faq-question:hover {
-            background: #e9ecef;
-            color: #2980b9;
-        }
-        
-        .faq-question::after {
-            content: '▼';
-            font-size: 12px;
-            color: #7f8c8d;
-            transition: transform 0.3s ease;
-        }
-        
-        .faq-item.active .faq-question::after {
-            transform: rotate(180deg);
-            color: #3498db;
-        }
-        
-        .faq-item.active .faq-question {
-            background: #e3f2fd;
-            color: #2980b9;
-            border-bottom: 1px solid #3498db;
-        }
-        
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out;
-            background: #fff;
-        }
-        
-        .faq-answer-content {
-            padding: 0 20px;
-            color: #34495e;
-            line-height: 1.6;
-            font-size: 15px;
-        }
-        
-        .faq-item.active .faq-answer {
-            max-height: 300px;
-        }
-        
-        .faq-item.active .faq-answer-content {
-            padding: 20px;
-            border-top: 1px solid #f1f1f1;
-        }
-        
-        /* Optional: Add some icons */
-        .faq-icon {
-            margin-right: 10px;
-            color: #3498db;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .faq-section {
-                margin: 20px auto;
-                padding: 0 15px;
-            }
-            
-            .faq-title {
-                font-size: 24px;
-                margin-bottom: 30px;
-            }
-            
-            .faq-question {
-                padding: 15px;
-                font-size: 15px;
-            }
-            
-            .faq-answer-content {
-                padding: 0 15px;
-                font-size: 14px;
-            }
-            
-            .faq-item.active .faq-answer-content {
-                padding: 15px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .faq-question {
-                font-size: 14px;
-                padding: 12px 15px;
-            }
-            
-            .faq-question::after {
-                font-size: 10px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- FAQ Section -->
-    <section class="faq-section">
-        <h2 class="faq-title">Frequently Asked Questions</h2>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <span class="faq-icon">❓</span>
-                How to Activate my account?
-            </div>
-            <div class="faq-answer">
-                <div class="faq-answer-content">
-                    To activate your account, you need first to Create your account On Gain Wave .  after registration , Deposit one time 30 USDT to your account. on deposit section , click on Activate Account. Your Account will be Activated Succesfully
-            
-                </div>
-            </div>
+    <section class="referral-section">
+      <div class="container">
+        <div class="section-title">
+          <h2><i class="fas fa-sitemap" aria-hidden="true"></i> Five-Level Referral Commission Structure</h2>
+          <p>The commission amounts shown below total <strong>20 USDT</strong> when all five qualifying levels in a referral chain generate the stated commissions.</p>
         </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <span class="faq-icon">🔗</span>
-                How do I get my referral link?
-            </div>
-            <div class="faq-answer">
-                <div class="faq-answer-content">
-                    Your unique referral link is available in your dashboard under "Referral " section. 
-                    You can also find it in your account settings. Click "Copy Link" to share it with friends 
-                    via Whatsapp, social media, or messaging apps.
-                </div>
-            </div>
+
+        <div class="referral-flow" aria-label="Referral levels: A 10 USDT, B 5 USDT, C 3 USDT, D 1 USDT, E 1 USDT">
+          <div class="level-circle">A<span>10 USDT</span></div>
+          <div class="level-circle">B<span>5 USDT</span></div>
+          <div class="level-circle">C<span>3 USDT</span></div>
+          <div class="level-circle">D<span>1 USDT</span></div>
+          <div class="level-circle">E<span>1 USDT</span></div>
         </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <span class="faq-icon">💰</span>
-                When do I receive my earnings?
-            </div>
-            <div class="faq-answer">
-                <div class="faq-answer-content">
-                    Earnings are processed directly when someone who is in your team made activation.
-                    It directly appear in your account. You'll receive a notification 
-                    once your earnings have been credited.
-                </div>
-            </div>
+
+        <div class="referral-table">
+          <table>
+            <caption class="sr-only">Gain Wave App five-level referral commission rates</caption>
+            <thead><tr><th scope="col">Level</th><th scope="col">Referral Type</th><th scope="col">Earnings</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>Direct Referrals</td><td>10 USDT</td></tr>
+              <tr><td>B</td><td>Invited by Level A</td><td>5 USDT</td></tr>
+              <tr><td>C</td><td>Invited by Level B</td><td>3 USDT</td></tr>
+              <tr><td>D</td><td>Invited by Level C</td><td>1 USDT</td></tr>
+              <tr><td>E</td><td>Invited by Level D</td><td>1 USDT</td></tr>
+            </tbody>
+          </table>
         </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <span class="faq-icon">🎯</span>
-                Is there a limit to how many referrals I can have?
-            </div>
-            <div class="faq-answer">
-                <div class="faq-answer-content">
-                    No, there is no limit to the number of referrals you can make! You are encouraged to share your link and grow your network without any caps on potential earnings.
 
-Important Guidelines:
-To ensure fairness and program integrity, please note:
-
-Unique Individuals: Each referral must be a unique, real person.
-
-Valid Accounts: Referred users must register with their own valid email address and complete the standard account activation process.
-
-No Fraudulent Activity: Bulk registrations, fake accounts, or any form of referral fraud are strictly prohibited and will be detected by our system.
-
-Consequences: Any referrals violating these terms will be removed without reward, and serious or repeated abuse may lead to account suspension or forfeiture of all earnings.
-                </div>
-            </div>
+        <div class="total-panel">
+          <h3><i class="fas fa-chart-line" aria-hidden="true"></i> Total Potential Commission</h3>
+          <span class="total">20 USDT</span>
+          <p>Combined total of the five listed commission amounts: 10 + 5 + 3 + 1 + 1 USDT.</p>
+          <p class="note">This is a potential total, not a guaranteed payment. Commissions depend on qualifying referral activity and successful account activation under the program rules. Registration alone does not generate a commission.</p>
         </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <span class="faq-icon">⏰</span>
-                What if my referrals don't activate their accounts?
-            </div>
-            <div class="faq-answer">
-                <div class="faq-answer-content">
-                    
-                    Your referral earnings are only triggered once a referred person successfully completes their account activation (including any required deposit). <br> 
-                    Unactivated referrals do not generate any commission. <br>
 
-Key Points:<br><br>
-
-No Activation = No Earnings: If someone signs up using your link but does not complete the activation process, they will not count as a qualified referral for your rewards. <br><br>
-
-The Trigger is Activation: Commissions are credited instantly after activation, not upon sign-up.
-
-Pro Tip: To maximize your success, we recommend following up with your referrals to guide them through the final activation steps if needed. <br><br>
-
-                </div>
-            </div>
+        <div class="section-title">
+          <h2>How the Referral Program Works</h2>
+          <p>Share your referral link, help people understand the program, and track qualifying activity through your account.</p>
         </div>
-        
-        <div class="faq-item">
-            <div class="faq-question">
-                <span class="faq-icon">💳</span>
-                Can I withdraw my earnings anytime?
-            </div>
-            <div class="faq-answer">
-                <div class="faq-answer-content">
-                    Yes, you can withdraw earnings anytime You want . Withdrawal 
-                    are processed Anytime, Just Choose from  payment method  cryptocurrency Network You want. There's no  monthly withdrawal limit. for Activated accounts.
-                </div>
-            </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <i class="fas fa-user-plus" aria-hidden="true"></i>
+            <h3>1. Create an Account</h3>
+            <p>Register for a Gain Wave App account and complete the required account verification steps.</p>
+          </article>
+          <article class="step-card">
+            <i class="fas fa-key" aria-hidden="true"></i>
+            <h3>2. Activate Your Account</h3>
+            <p>Complete the one-time 30 USDT account activation process described in your dashboard.</p>
+          </article>
+          <article class="step-card">
+            <i class="fas fa-link" aria-hidden="true"></i>
+            <h3>3. Share Your Referral Link</h3>
+            <p>Find your unique referral link in the dashboard's Referral section and share it with people who may be interested.</p>
+          </article>
+          <article class="step-card">
+            <i class="fas fa-network-wired" aria-hidden="true"></i>
+            <h3>4. Build Your Network</h3>
+            <p>Your referrals may invite other people, creating the five levels shown in the commission table.</p>
+          </article>
+          <article class="step-card">
+            <i class="fas fa-wallet" aria-hidden="true"></i>
+            <h3>5. Track Qualifying Commissions</h3>
+            <p>When eligible team members complete the required activation, applicable commissions can be credited according to the program rules.</p>
+          </article>
         </div>
+
+        <section class="activation-highlight" aria-labelledby="activation-heading">
+          <h2 id="activation-heading"><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Account Activation Requirement</h2>
+          <p>Account activation is required before you can qualify to earn referral commissions. The stated activation amount is:</p>
+          <div class="activation-amount">30 USDT — one time</div>
+          <ul>
+            <li>Create your Gain Wave App account and verify your email, if required.</li>
+            <li>Open the deposit section in your account.</li>
+            <li>Follow the displayed instructions and select <strong>Activate Account</strong> when available.</li>
+            <li>Confirm that your dashboard shows your account as activated before sharing claims about eligibility.</li>
+          </ul>
+          <p><strong>Important:</strong> Review the amount, payment network, fees, and activation conditions shown inside your account before sending funds. Do not send funds to an address that is not displayed by the official platform.</p>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1"><span class="question-label"><i class="fas fa-key" aria-hidden="true"></i> How do I activate my account?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" id="faq-a1" hidden><p>Create your account, complete any required verification, then follow the activation instructions in the dashboard. The stated one-time activation amount is 30 USDT. Use the payment details and network displayed in your own account.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2"><span class="question-label"><i class="fas fa-link" aria-hidden="true"></i> Where can I find my referral link?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" id="faq-a2" hidden><p>Your unique referral link is available in the Referral section of your dashboard. Use the copy-link option, then share it through channels where promotion is permitted.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3"><span class="question-label"><i class="fas fa-coins" aria-hidden="true"></i> When are referral commissions credited?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" id="faq-a3" hidden><p>According to the program description, commissions are triggered by qualifying account activations in your referral network. A registration that does not complete the required activation does not generate a commission. Check your dashboard for the recorded transaction and current program terms.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4"><span class="question-label"><i class="fas fa-layer-group" aria-hidden="true"></i> How are the five levels calculated?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" id="faq-a4" hidden><p>The listed commission rates are A: 10 USDT, B: 5 USDT, C: 3 USDT, D: 1 USDT, and E: 1 USDT. The sum is 20 USDT if all five qualifying levels generate the stated commission. Actual commissions depend on qualifying activity and the program rules.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a5"><span class="question-label"><i class="fas fa-users" aria-hidden="true"></i> Is there a limit to the number of referrals?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" id="faq-a5" hidden>
+              <p>The program information describes no fixed limit on the number of referrals. Every referral must be a genuine, unique person using their own valid account details.</p>
+              <ul>
+                <li>Fake or duplicate accounts are not valid referrals.</li>
+                <li>Bulk registrations and referral manipulation are prohibited.</li>
+                <li>Violations may result in referral removal or account action under the platform's terms.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a6"><span class="question-label"><i class="fas fa-user-clock" aria-hidden="true"></i> What if my referral does not activate?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" id="faq-a6" hidden><p>An unactivated registration does not qualify for a referral commission under the program description. The qualifying event is successful activation, not registration alone.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a7"><span class="question-label"><i class="fas fa-wallet" aria-hidden="true"></i> How can I withdraw my earnings?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" id="faq-a7" hidden><p>Withdrawals are handled through Binance, according to the current Gain Wave App withdrawal process. Check your dashboard for supported options, minimums, processing conditions, and any applicable network fees before requesting a withdrawal. Do not assume that mobile-money withdrawals or other payment methods are supported.</p></div>
+          </div>
+        </section>
+
+        <div class="disclosure">
+          <strong>Important information about referral commissions:</strong>
+          The commission figures on this page describe the program's stated potential rates. They are not a promise of income, a guaranteed return, or a guarantee that any user will receive 20 USDT. Results depend on actual qualifying activity, account activation, the platform's rules, and any applicable fees or restrictions. Review the platform's current terms and consider the risks before making a payment or promoting the program.
+        </div>
+
+        <section class="cta">
+          <h2>Explore Gain Wave App</h2>
+          <p>Read the program information carefully, review the activation requirements, and use your dashboard to confirm current account and referral details.</p>
+          <div class="cta-actions">
+            <a class="cta-button" href="https://web.gainwaveapp.com/auth/register?ref=WPM8R" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-plus" aria-hidden="true"></i> Create an Account</a>
+            <a class="cta-button secondary" href="https://web.gainwaveapp.com/auth/login" target="_blank" rel="noopener noreferrer"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Login to Dashboard</a>
+          </div>
+        </section>
+      </div>
     </section>
+  </main>
 
-    <script>
-        // FAQ Expand/Collapse Functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const faqItems = document.querySelectorAll('.faq-item');
-            
-            // Add click event to each FAQ question
-            faqItems.forEach(item => {
-                const question = item.querySelector('.faq-question');
-                
-                question.addEventListener('click', function() {
-                    // Close all other FAQ items if you want accordion style
-                    // To change to multiple open at once, remove this loop
-                    faqItems.forEach(otherItem => {
-                        if (otherItem !== item && otherItem.classList.contains('active')) {
-                            otherItem.classList.remove('active');
-                        }
-                    });
-                    
-                    // Toggle current item
-                    item.classList.toggle('active');
-                    
-                    // If you want to close an open item when clicking it again
-                    // (already handled by toggle above)
-                });
-            });
-            
-            // Optional: Add keyboard support
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    const activeElement = document.activeElement;
-                    if (activeElement.classList.contains('faq-question')) {
-                        activeElement.click();
-                    }
-                }
-            });
-            
-            // Optional: Open first FAQ item by default on page load
-            // Uncomment the line below if you want the first FAQ open by default
-            // faqItems[0].classList.add('active');
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <h3>Gain Wave App</h3>
+        <p>Earn Through Referrals</p>
+        <p>Referral information and account services.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="referals.html" aria-current="page">Referral System</a></li>
+          <li><a href="calculator.html">Calculator</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="https://www.youtube.com/@GainWaveApp" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/gain.wave_app/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://x.com/Gain_Wave" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+        </div>
+        <p><a href="mailto:support@gainwaveapp.com">support@gainwaveapp.com</a></p>
+        <p><a href="https://whatsapp.com/channel/0029VbBnprPH5JLyxGDV0N0b" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a></p>
+      </div>
+    </div>
+    <div class="copyright">© <span id="currentYear">2026</span> Gain Wave App. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Accessible FAQ accordion: one answer open at a time.
+    document.querySelectorAll('.faq-question').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var isExpanded = button.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.faq-question').forEach(function (otherButton) {
+          otherButton.setAttribute('aria-expanded', 'false');
+          var panel = document.getElementById(otherButton.getAttribute('aria-controls'));
+          if (panel) panel.hidden = true;
         });
-    </script>
+        button.setAttribute('aria-expanded', String(!isExpanded));
+        var answer = document.getElementById(button.getAttribute('aria-controls'));
+        if (answer) answer.hidden = isExpanded;
+      });
+    });
+
+    var yearElement = document.getElementById('currentYear');
+    if (yearElement) yearElement.textContent = new Date().getFullYear();
+  </script>
 </body>
-</html>
-            
-            <!-- Final Call to Action -->
-            <div class="cta">
-                <h2>Ready to Start Earning?</h2>
-                <p style="margin-bottom: 30px; font-size: 18px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                    Join thousands of users who are already earning passive income with our referral system.
-                </p>
-                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 30px 0;">
-                    <a href="https://web.gainwaveapp.com/auth/register?ref=WPM8R" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       style="background: #008080; color: white; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease;">
-                        <i class="fas fa-user-plus"></i> Create Free Account
-                    </a>
-                    <a href="https://web.gainwaveapp.com/auth/login" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       style="background: transparent; color: #008080; border: 2px solid #008080; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease;">
-                        <i class="fas fa-sign-in-alt"></i> Login to Dashboard
-                    </a>
-                </div>
-                <p style="margin-top: 20px; font-size: 14px;">
-                    <i class="fas fa-shield-alt"></i> Secure platform • 24/7 support • Instant payments
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <div>
-                <h3>Gain Wave App</h3>
-                <p>Earn Through Referrals</p>
-                <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.8;">
-                    <i class="fas fa-lock"></i> Secure Platform<br>
-                    <i class="fas fa-bolt"></i> Instant Payments<br>
-                    <i class="fas fa-globe"></i> Worldwide
-                </p>
-            </div>
-            <div>
-                <h3>Quick Links</h3>
-                <ul style="list-style: none; padding: 0; margin-top: 10px;">
-                    <li style="margin-bottom: 8px;"><a href="index.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Home</a></li>
-                    <li style="margin-bottom: 8px;"><a href="about.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">About Us</a></li>
-                    <li style="margin-bottom: 8px;"><a href="referals.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Referral System</a></li>
-                    <li style="margin-bottom: 8px;"><a href="contact.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Contact Us</a></li>
-                    <li style="margin-bottom: 8px;"><a href="calculator.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Calculator</a></li>                    <li>
-                </ul>
-            </div>
-            <div>
-                <h3>Follow Us</h3>
-                <div class="social-icons">
-                    <a href="https://www.youtube.com/@GainWaveApp" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                        <i class="fab fa-youtube"></i>
-                    </a>
-                    <a href="https://www.instagram.com/gain.wave_app/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://x.com/Gain_Wave" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                </div>
-                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
-                    <i class="fas fa-envelope"></i> support@gainwaveapp.com<br>
-                    <i class="fab fa-whatsapp"></i> WhatsApp Support Available
-                </p>
-            </div>
-        </div>
-        <div class="copyright">
-            © <span id="currentYear">2025</span> Gain Wave App. All rights reserved.
-        </div>
-    </footer>
-
-    <!-- External JavaScript -->
-    <script src="script.js"></script>
-    
-    <!-- FAQ JavaScript -->
-    <script>
-        // FAQ Expand/Collapse Functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const faqItems = document.querySelectorAll('.faq-item');
-            
-            // Add click event to each FAQ question
-            faqItems.forEach(item => {
-                const question = item.querySelector('.faq-question');
-                
-                question.addEventListener('click', function() {
-                    // Toggle current item
-                    const isActive = item.classList.contains('active');
-                    
-                    // Close all other FAQ items (accordion style)
-                    faqItems.forEach(otherItem => {
-                        otherItem.classList.remove('active');
-                    });
-                    
-                    // Open current item if it wasn't active
-                    if (!isActive) {
-                        item.classList.add('active');
-                    }
-                });
-            });
-            
-            // Optional: Open first FAQ item by default on page load
-            // faqItems[0].classList.add('active');
-            
-            // Add keyboard support
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    const activeElement = document.activeElement;
-                    if (activeElement.classList.contains('faq-question')) {
-                        activeElement.click();
-                    }
-                }
-            });
-        });
-    </script>
-</body>
-
 </html>
